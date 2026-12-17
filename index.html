@@ -488,7 +488,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-ap
 .where{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px}
 .where.dc{background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.35)}
 .where.w10{background:rgba(168,85,247,.18);color:#d8b4fe;border:1px solid rgba(168,85,247,.35)}
-.where.both{background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)}
+.where.both{background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)}.where.client{background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)}
 .where.ubuntu{background:rgba(249,115,22,.16);color:#fdba74;border:1px solid rgba(249,115,22,.35)}
 .shell{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:2px}
 .shell.ps{background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.35)}
@@ -556,12 +556,22 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
 .tab-group{flex-basis:100%;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8affc1;margin:10px 2px 2px}
 .tab-group:first-child{margin-top:0}
 
-@media(max-width:640px){.tab{font-size:.78rem;padding:7px 10px}}
+.gui-box{margin-top:10px;background:rgba(236,72,153,.07);border:1px solid rgba(236,72,153,.3);border-radius:10px;padding:10px 14px}
+.gui-box>b{color:#f9a8d4;font-size:.86rem}
+.gui-box ol{margin:6px 0 0;padding-left:22px}
+.gui-box li,.gui-box p{color:#e2e8f0;font-size:.86rem;margin:3px 0}
+.gui-box code,.steps code,.cmd-desc code,.cmd-warn code{overflow-wrap:anywhere}
+.gui-box.no{background:rgba(148,163,184,.07);border-color:rgba(148,163,184,.28)}
+.gui-box.no>b{color:#cbd5e1}
+.field,.mini-card,.card,.cmd-card{min-width:0}
+.field input{width:100%;min-width:0}
+.tree-box{overflow-x:auto}
+@media(max-width:640px){.tab{font-size:.78rem;padding:7px 10px}.hero-inner{padding-top:0}.gb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.field label{overflow-wrap:anywhere}.cmd-inputs{grid-template-columns:minmax(0,1fr)}.card{padding:14px}table{display:block;overflow-x:auto;max-width:100%}td code{overflow-wrap:anywhere}}
 </style>
 <div class="hero">
   <div class="hero-inner">
     <h1>Manual · Recursos compartidos <span class="badge-pill">Windows Server + Ubuntu</span></h1>
-    <p>No es un ejercicio: es la chuleta que abres cuando <b>necesitas hacer algo</b>. Busca la pestaña de la tarea («compartir una carpeta», «poner una cuota», «añadir una impresora»), sigue los pasos y copia el comando. Rellena tus datos arriba una vez y se montan todos los comandos solos.</p>
+    <p>No es un ejercicio: es la chuleta que abres cuando <b>necesitas hacer algo</b>. Busca la pestaña de la tarea («compartir una carpeta», «poner una cuota», «añadir una impresora»), sigue los pasos por ventanas o copia el comando: debajo de cada comando tienes cómo se hace <b>por gráfico</b>. Rellena tus datos arriba una vez y se montan todos los comandos solos.</p>
     <p style="font-size:.8rem;opacity:.75;margin-top:8px">Contenido basado en los temas 3.0–3.4 (<b>Introducció</b>, <b>Permisos i seguretat</b>, <b>Compartició de recursos, quotes i filtres</b>, <b>Impressores</b> y <b>Integració de Linux</b>) y en los enunciados de aula. Lo que no sale en los apuntes lleva la etiqueta <span class="src-badge" style="margin:0">Extra · no sale en los apuntes</span>.</p>
   </div>
 </div>
@@ -611,6 +621,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     <button class="tab" data-tab="t35">5 · Cliente Ubuntu</button>
     <button class="tab" data-tab="tcomp">6 · Comprobar</button>
     <button class="tab" data-tab="tprac">7 · Prácticas de aula</button>
+    <button class="tab" data-tab="t11b">🩺 Error 0x0000011b</button>
   </div>
 
   <!-- ==================== ANTES DE EMPEZAR ==================== -->
@@ -671,7 +682,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       <h2>👥 Grupos: la regla de oro</h2>
       <p class="cmd-desc">Nunca des permisos a un usuario suelto. Crea un grupo por área y mete dentro a quien toque. Cuando alguien entra o sale, cambias el grupo y no tocas ni una carpeta.</p>
       <div class="grid-2">
-        <div class="mini-card"><b>Grupos de acceso</b><p>Lectura, escritura o administración de una carpeta concreta. Se llaman como el área: <code>direccio</code>, <code>professorat</code>, <code>alumnat</code>.</p></div>
+        <div class="mini-card"><b>Grupos de acceso</b><p>Lectura, escritura o administración de una carpeta concreta. Se llaman como el área: <code>direccio</code>, <code>professorat</code>, <code>alumnat-smx</code>.</p></div>
         <div class="mini-card"><b>Grupos de administración</b><p>Los que mandan en el servidor. Van dentro de <strong>Administradores del dominio</strong> o equivalente.</p></div>
       </div>
     </div>
@@ -701,11 +712,11 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     <div class="card">
       <h2>🧠 Las tres ideas que hay que tener claras</h2>
       <div class="grid-2">
-        <div class="mini-card"><b>Permiso local (NTFS)</b><p>Vive en el disco. Se aplica siempre, entre por la red o sentado en el servidor. <strong>Es el que manda.</strong></p></div>
+        <div class="mini-card"><b>Permiso local (NTFS)</b><p>Vive en el disco. Se aplica siempre, entre por la red o sentado en el servidor. <strong>Aquí va el detalle.</strong></p></div>
         <div class="mini-card"><b>Permiso de recurso (SMB)</b><p>Solo existe cuando compartes. Funciona como una puerta: si no te deja pasar, el NTFS ya no importa.</p></div>
       </div>
       <div class="tip-box">💡 Regla práctica: <b>compartir generoso, NTFS estricto</b>. Al compartir se da control total al grupo y el NTFS decide el detalle.</div>
-      <div class="warn-box">⚠️ Cuando NTFS y recurso no coinciden, gana <b>el más restrictivo</b>. Y un <b>Deny</b> gana a cualquier Allow.</div>
+      <div class="warn-box">⚠️ Cuando NTFS y recurso no coinciden, se aplica siempre <b>el más restrictivo</b>.</div>
     </div>
 
     <div class="card">
@@ -713,8 +724,8 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       <p class="cmd-desc">Cada línea de la lista tiene cuatro partes. Si sabes leerlas, sabes qué está pasando sin tocar nada.</p>
       <table>
         <tr><th>Parte</th><th>Qué significa</th><th>Ejemplo</th></tr>
-        <tr><td><b>Tipo</b></td><td>Permite o deniega. Deny manda siempre.</td><td><code>Permitir</code></td></tr>
-        <tr><td><b>Principal</b></td><td>A quién se le da: usuario o grupo.</td><td><code>professorat</code></td></tr>
+        <tr><td><b>Tipo</b></td><td>Permite (Allow) o deniega (Deny).</td><td><code>Permitir</code></td></tr>
+        <tr><td><b>Entidad de seguridad</b> <small>(Principal)</small></td><td>A quién se le da: usuario o grupo.</td><td><code>professorat</code></td></tr>
         <tr><td><b>Acceso</b></td><td>Qué puede hacer. Básico o avanzado.</td><td><code>Modificar</code></td></tr>
         <tr><td><b>Se aplica a</b></td><td>Dónde vale: solo esta carpeta, o también lo de dentro.</td><td><code>Esta carpeta, subcarpetas y archivos</code></td></tr>
       </table>
@@ -907,7 +918,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
         <tr><th>En castellano</th><th>En inglés</th></tr>
         <tr><td>Propiedades → Seguridad → <b>Opciones avanzadas</b></td><td>Properties → Security → <b>Advanced</b></td></tr>
         <tr><td>Deshabilitar herencia · Convertir / Quitar</td><td>Disable inheritance · Convert… / Remove all inherited…</td></tr>
-        <tr><td>Acceso efectivo · Limitado por</td><td>Effective Access · Access limited by</td></tr>
+        <tr><td>Acceso efectivo · Acceso limitado por</td><td>Effective Access · Access limited by</td></tr>
         <tr><td>Control total · Modificar · Lectura y ejecución</td><td>Full control · Modify · Read &amp; execute</td></tr>
         <tr><td>Permisos de recurso: Control total · Cambiar · Leer</td><td>Share permissions: Full Control · Change · Read</td></tr>
         <tr><td>Administrador del servidor → Servicios de archivos y almacenamiento → Recursos compartidos</td><td>Server Manager → File and Storage Services → Shares</td></tr>
@@ -915,13 +926,13 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
         <tr><td>Administración de equipos → Carpetas compartidas</td><td>Computer Management → Shared Folders</td></tr>
         <tr><td>Conectar a unidad de red</td><td>Map Network Drive</td></tr>
         <tr><td>GPO: Preferencias → Configuración de Windows → Asignaciones de unidades</td><td>GPO: Preferences → Windows Settings → Drive Maps</td></tr>
-        <tr><td>Acción Actualizar · Etiquetar como · Común · Destino de nivel de elemento</td><td>Action Update · Label as · Common · Item-level targeting</td></tr>
+        <tr><td>Acción Actualizar · Etiquetar como · Comunes · Destinatarios de nivel de elemento</td><td>Action Update · Label as · Common · Item-level targeting</td></tr>
         <tr><td>Administrador de recursos del servidor de archivos</td><td>File Server Resource Manager</td></tr>
-        <tr><td>Plantillas de cuota · Cuotas · Límite máximo / flexible</td><td>Quota Templates · Quotas · Hard quota / Soft quota</td></tr>
+        <tr><td>Plantillas de cuota · Cuotas · Cuota máxima / Cuota de advertencia</td><td>Quota Templates · Quotas · Hard quota / Soft quota</td></tr>
         <tr><td>Plantillas de filtro · Filtros de archivos · Grupos de archivos</td><td>File Screen Templates · File Screens · File Groups</td></tr>
         <tr><td>Filtrado activo / pasivo · Registro de eventos</td><td>Active / Passive screening · Event Log</td></tr>
         <tr><td>Servicios de impresión y documentos · Administración de impresión</td><td>Print and Document Services · Print Management</td></tr>
-        <tr><td>Instalar un controlador nuevo · Usar disco…</td><td>Install a new driver · Have Disk…</td></tr>
+        <tr><td>Instalar un nuevo controlador · Usar disco…</td><td>Install a new driver · Have Disk…</td></tr>
         <tr><td>Mostrar en el directorio · Implementar con directiva de grupo</td><td>List in the directory · Deploy with Group Policy</td></tr>
         <tr><td>Imprimir · Administrar esta impresora · Administrar documentos</td><td>Print · Manage this printer · Manage documents</td></tr>
         <tr><td>Impresoras y escáneres · La impresora que quiero no está en la lista</td><td>Printers &amp; scanners · The printer that I want isn't listed</td></tr>
@@ -970,15 +981,15 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       </details>
       <details>
         <summary>La cuota no avisa</summary>
-        <p>Falta el umbral, no está marcado <b>Generar evento</b> o el archivo no llegó al porcentaje.</p>
+        <p>Falta el umbral, no está marcado el <b>Registro de eventos</b> o el archivo no llegó al porcentaje.</p>
       </details>
       <details>
         <summary>El filtro no bloquea</summary>
         <p>La plantilla está en modo pasivo o el grupo de archivos no incluye esa extensión.</p>
       </details>
       <details>
-        <summary>La impresora da 0x0000011</summary>
-        <p>Seguridad RPC del servidor. En <code>HKLM\System\CurrentControlSet\Control\Print</code> pon <code>RpcAuthnLevelPrivacyEnabled = 0</code> y reinicia el <b>Spooler</b>.</p>
+        <summary>La impresora da 0x0000011b</summary>
+        <p>Es la seguridad RPC del servidor. Tienes la explicación y los comandos en la pestaña <b>🩺 Error 0x0000011b</b>.</p>
       </details>
       <details>
         <summary>Ubuntu no ve el servidor</summary>
@@ -997,24 +1008,24 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
         <p>El más restrictivo de los dos. El de recurso abre o cierra la puerta; el NTFS decide qué se puede hacer dentro.</p>
       </details>
       <details>
-        <summary>¿Por qué no puedo borrar un archivo si tengo control total?</summary>
-        <p>Porque borrar depende del permiso de la <b>carpeta</b> que lo contiene, no del archivo. Revisa la carpeta madre.</p>
+        <summary>¿Por qué no puedo borrar un archivo si el recurso tiene control total?</summary>
+        <p>Porque también cuenta el permiso <b>NTFS</b> y se aplica el <b>más restrictivo</b> de los dos. Míralo en <b>Acceso efectivo</b>.</p>
       </details>
       <details>
         <summary>¿Un Deny se puede quitar?</summary>
-        <p>Sí, pero se hereda y es fácil que se quede escondido. Casi siempre es mejor no dar el permiso en vez de denegarlo.</p>
+        <p>Sí: en <b>Opciones avanzadas</b>, selecciona la entrada y pulsa <b>Quitar</b>. Pero es fácil que se quede escondido. Casi siempre es mejor no dar el permiso en vez de denegarlo.</p>
       </details>
       <details>
         <summary>¿Por qué el recurso oculto no sale al listar?</summary>
-        <p>Porque acaba en <code>$</code>. Es lo que se busca: no aparece en el listado, pero se abre escribiendo la ruta completa.</p>
+        <p>Porque acaba en <code>$</code>. Es lo que se busca: no aparece en el explorador de Windows, pero se abre escribiendo la ruta completa. Con <code>smbclient -L</code> desde Ubuntu sí se ve.</p>
       </details>
       <details>
-        <summary>¿Cuota flexible o rígida?</summary>
-        <p><b>Soft quota</b> (flexible) deja pasar el límite y sirve para avisos; <b>Hard quota</b> (rígida) no deja superarlo. Usa la que pida el enunciado.</p>
+        <summary>¿Cuota máxima o de advertencia?</summary>
+        <p><b>Cuota de advertencia</b> (Soft quota) deja pasar el límite y sirve para avisos; <b>Cuota máxima</b> (Hard quota) no deja superarlo. Usa la que pida el enunciado.</p>
       </details>
       <details>
         <summary>¿Por qué la impresora no aparece en el cliente?</summary>
-        <p>GPO sin aplicar, driver sin copiar a <code>print$</code> o recurso sin compartir. Y si da <code>0x0000011</code>, mira la pestaña de impresoras.</p>
+        <p>GPO sin aplicar, driver sin copiar a <code>print$</code> o recurso sin compartir. Y si da <code>0x0000011b</code>, mira la pestaña <b>🩺 Error 0x0000011b</b>.</p>
       </details>
       <details>
         <summary>¿Por qué Ubuntu no monta la carpeta al reiniciar?</summary>
@@ -1105,10 +1116,10 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       <h2>🖱️ Paso a paso · poner permisos a una carpeta</h2>
       <ol class="steps">
         <li>Clic derecho en la carpeta → <b>Propiedades</b> → pestaña <b>Seguridad</b>.</li>
-        <li>Pulsa <b>Avanzado</b> (no te quedes en la pestaña simple).</li>
+        <li>Pulsa <b>Opciones avanzadas</b> (Advanced). No te quedes en la pestaña simple.</li>
         <li>Mira el <b>Propietario</b> arriba: cámbialo con <b>Cambiar</b> si no es el que toca. Puede ser un <b>usuario o un grupo</b>, y puede cambiar todos los permisos de la carpeta.</li>
         <li>Si la carpeta no debe heredar de la madre: <b>Deshabilitar herencia</b> → elige <b>Convertir</b> (las heredadas pasan a ser propias) o <b>Quitar</b> (borra todas las heredadas).</li>
-        <li><b>Agregar</b> → escribe el grupo → <b>Comprobar nombres</b> → <b>Aceptar</b>.</li>
+        <li><b>Agregar</b> → escribe el grupo → <b>Comprobar nombres</b> → <b>Aceptar</b>. El enlace se llama <b>Seleccionar una entidad de seguridad</b>.</li>
         <li>Elige el acceso: básico en la lista corta, o <b>Mostrar permisos avanzados</b> para el detalle.</li>
         <li>En <b>Se aplica a</b> decide si vale solo para esta carpeta o también para lo de dentro.</li>
         <li><b>Aceptar</b> en todas las ventanas y comprueba con <code>icacls</code> o volviendo a entrar.</li>
@@ -1122,8 +1133,8 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       <h2>🖱️ Paso a paso · «que cada uno mande en lo suyo»</h2>
       <p class="cmd-desc">Caso típico: una carpeta donde todos dejan archivos, pero nadie puede tocar los de los demás. Se hace con dos permisos que trabajan juntos.</p>
       <ol class="steps">
-        <li>Da al grupo <b>solo</b> el permiso avanzado <b>Crear archivos / escribir datos</b>, aplicado a <b>esta carpeta solamente</b>.</li>
-        <li>Da a <b>CREATOR OWNER</b> el permiso <b>Modificar</b>, aplicado a <b>subcarpetas y archivos solamente</b>.</li>
+        <li>Da al grupo <b>solo</b> el permiso avanzado <b>Crear archivos / escribir datos</b>, aplicado a <b>Solo esta carpeta</b>.</li>
+        <li>Da a <b>CREATOR OWNER</b> el permiso <b>Modificar</b>, aplicado a <b>Solo subcarpetas y archivos</b>.</li>
         <li>Quita del grupo cualquier permiso de modificación heredado.</li>
         <li>Prueba con dos usuarios: cada uno tiene que poder cambiar su archivo y no el del otro.</li>
       </ol>
@@ -1136,7 +1147,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
         <li>En <b>Seguridad avanzada</b> → <b>Acceso efectivo</b>.</li>
         <li><b>Seleccionar un usuario</b> y escribe la cuenta (usuario o grupo). Si quieres, elige también el <b>equipo</b> desde el que entra.</li>
         <li>Pulsa <b>Ver acceso efectivo</b> (View effective access).</li>
-        <li>Mira la lista: si un permiso no está, la columna <b>Limitado por</b> (Access limited by) dice el motivo, por ejemplo el permiso de recurso compartido.</li>
+        <li>Mira la lista: si un permiso no está, la columna <b>Acceso limitado por</b> (Access limited by) dice el motivo: <b>Compartir</b> (el recurso) o <b>Permisos de archivo</b> (NTFS).</li>
       </ol>
       <div class="tip-box">💡 Es la forma rápida de responder «¿por qué este usuario no puede escribir?» sin probar a ciegas desde el cliente.</div>
     </div>
@@ -1174,10 +1185,10 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       <ol class="steps">
         <li>Abre <b>Administrador del servidor</b> → <b>Servicios de archivos y almacenamiento</b> → <b>Recursos compartidos</b>.</li>
         <li>Clic derecho en el espacio en blanco → <b>Nuevo recurso compartido</b>.</li>
-        <li>Elige <b>SMB Quick</b> (para empezar es suficiente).</li>
+        <li>Elige <b>Recurso compartido SMB - Rápido</b> (SMB Quick).</li>
         <li>En <b>Ubicación</b> elige <b>Ruta personalizada</b> y apunta a la carpeta que ya tiene los permisos NTFS puestos.</li>
         <li>En <b>Nombre</b> escribe el nombre de red. Si quieres que no se vea, añade <b><code>$</code></b> al final.</li>
-        <li>En la pestaña <b>Compartir</b> ajusta los permisos remotos (los locales ya están hechos).</li>
+        <li>En <b>Permisos</b> pulsa <b>Personalizar permisos…</b> → pestaña <b>Compartir</b> y ajusta los permisos remotos (los locales ya están hechos). «Everyone» en castellano es <b>Todos</b>.</li>
         <li>Revisa el resumen y pulsa <b>Crear</b>.</li>
       </ol>
       <div class="warn-box">⚠️ Si la cuenta con la que creas el recurso no tiene permisos suficientes sobre la carpeta, el recurso dará problemas después. Crea la carpeta y sus permisos NTFS antes.</div>
@@ -1188,10 +1199,10 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       <div class="src-badge">Extra · no sale en los apuntes: la vía del curso es Server Manager</div>
       <ol class="steps">
         <li>Clic derecho en la carpeta → <b>Propiedades</b> → pestaña <b>Compartir</b>.</li>
-        <li>Pulsa <b>Compartir…</b> (o <b>Uso compartido avanzado</b> si quieres el nombre y el límite de usuarios).</li>
-        <li>Escribe el grupo, <b>Agregar</b>, y elige el permiso: <b>Lectura</b>, <b>Lectura y escritura</b> o <b>Control total</b>.</li>
-        <li><b>Compartir</b> → copia la ruta <code>\\SERVIDOR\Recurso</code> que te muestra.</li>
-        <li>Comprueba en <b>Uso compartido avanzado</b> que el nombre y los permisos son los que querías.</li>
+        <li>Pulsa <b>Uso compartido avanzado…</b> y marca <b>Compartir esta carpeta</b>.</li>
+        <li>Escribe el <b>nombre del recurso</b>.</li>
+        <li><b>Permisos</b> → <b>Agregar</b> el grupo y marca <b>Control total</b>, <b>Cambiar</b> o <b>Leer</b>. Quita <b>Todos</b> si no toca.</li>
+        <li><b>Aceptar</b> y comprueba que se abre <code>\\SERVIDOR\Recurso</code>.</li>
       </ol>
       <div class="tip-box">💡 El nombre del recurso es lo que se escribe tras la barra: <code>\\SERVIDOR\Direccio</code>. La carpeta del disco puede llamarse de otra forma.</div>
     </div>
@@ -1204,7 +1215,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
         <li>Clic derecho en el hueco → <b>Nuevo recurso compartido</b> para crear uno.</li>
         <li>En <b>Sesiones</b> ves quién está conectado; en <b>Archivos abiertos</b>, qué tiene abierto. Muy útil cuando algo no se puede borrar.</li>
       </ol>
-      <div class="tip-box">📸 Esta vista es la única que demuestra que un recurso oculto existe de verdad.</div>
+      <div class="tip-box">📸 Esta captura demuestra que el recurso oculto existe: es la que se usó en la práctica 3.2.</div>
     </div>
 
     <div class="card">
@@ -1252,15 +1263,15 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
         <li>Clic derecho → <b>Editar</b>.</li>
         <li>Ve a <b>Configuración de usuario</b> → <b>Preferencias</b> → <b>Configuración de Windows</b> → <b>Asignaciones de unidades</b>.</li>
         <li>Clic derecho → <b>Nuevo</b> → <b>Unidad asignada</b>.</li>
-        <li>Pestaña <b>General</b>: acción <b>Actualizar</b> (Update), <b>Ubicación</b> con la ruta <code>\\SERVIDOR\Recurso</code>, <b>Volver a conectar</b>, <b>Etiquetar como</b> (Label as) con el nombre que verá el usuario y la <b>letra</b> de la unidad.</li>
-        <li>Pestaña <b>Común</b> (Common): marca <b>Ejecutar en el contexto de seguridad del usuario que inició la sesión</b> (Run in logged-on user's security context). Así se usan los permisos del usuario, no los de SYSTEM.</li>
-        <li>En la misma pestaña, si la unidad es solo para algunos: marca <b>Destino de nivel de elemento</b> (Item-level targeting) → <b>Destino…</b> → <b>Nuevo elemento</b> → <b>Grupo de seguridad</b> → elige el grupo.</li>
+        <li>Pestaña <b>General</b>: acción <b>Actualizar</b> (Update), <b>Ubicación</b> con la ruta <code>\\SERVIDOR\Recurso</code>, <b>Etiquetar como</b> (Label as) con el nombre que verá el usuario y la <b>letra</b> de la unidad.</li>
+        <li>Pestaña <b>Comunes</b> (Common): marca <b>Ejecutar en contexto seg. usuario con sesión iniciada</b> (Run in logged-on user's security context). Así se usan los permisos del usuario, no los de SYSTEM.</li>
+        <li>En la misma pestaña, si la unidad es solo para algunos: marca <b>Destinatarios de nivel de elemento</b> (Item-level targeting) → <b>Destinatarios…</b> → <b>Nuevo elemento</b> → <b>Grupo de seguridad</b> → elige el grupo.</li>
         <li>Si son <b>varios grupos</b>: añade otro <b>Grupo de seguridad</b> y en <b>Opciones de elemento</b> cámbialo a <b>O</b> (OR). Con <b>Y</b> (AND) tendría que estar en todos a la vez.</li>
         <li><b>Aceptar</b> y repetir para cada unidad.</li>
         <li>En el cliente: <code>gpupdate /force</code>, cerrar y abrir sesión.</li>
       </ol>
       <div class="tip-box">💡 Lo que pide el PPT 3.2 (diapo 12–13): <b>Update</b>, ruta remota, letra y <b>Label as</b>; permisos del usuario y no de SYSTEM; limitar a grupos y, si hay más de uno, con <b>OR</b>.</div>
-      <div class="warn-box">⚠️ Si la unidad no aparece, mira el destino de nivel de elemento: una unidad limitada a un grupo no se monta para quien no está dentro, y eso es correcto.</div>
+      <div class="warn-box">⚠️ Si la unidad no aparece, mira los destinatarios de nivel de elemento: una unidad limitada a un grupo no se monta para quien no está dentro, y eso es correcto.</div>
     </div>
 
     <div class="card">
@@ -1296,7 +1307,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       <h2>🧰 Instalar el módulo (una vez)</h2>
       <ol class="steps">
         <li><b>Administrador del servidor</b> → <b>Agregar roles y características</b>.</li>
-        <li>Roles → despliega <b>Servicios de archivos y almacenamiento</b> (File and Storage Services) → <b>Servicios de archivos e iSCSI</b> → marca <b>Administrador de recursos del servidor de archivos</b> (File Server Resource Manager).</li>
+        <li>Roles → despliega <b>Servicios de archivos y almacenamiento</b> (File and Storage Services) → <b>Servicios de iSCSI y archivo</b> → marca <b>Administrador de recursos del servidor de archivos</b> (File Server Resource Manager).</li>
         <li><b>Agregar características</b> → <b>Siguiente</b> → <b>Instalar</b>.</li>
         <li>Abre la consola: <b>Herramientas</b> → <b>Administrador de recursos del servidor de archivos</b>.</li>
       </ol>
@@ -1308,8 +1319,8 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       <ol class="steps">
         <li>En FSRM: <b>Administración de cuotas</b> → <b>Plantillas de cuota</b>.</li>
         <li><b>Crear plantilla de cuota</b> → <b>nombre</b>, <b>descripción</b> y <b>límite</b> (por ejemplo 100 MB).</li>
-        <li>Elige el tipo: <b>Límite máximo de cuota</b> (Hard quota: no deja pasar del límite) o <b>Límite de cuota flexible</b> (Soft quota: deja pasar, sirve para avisos).</li>
-        <li>En <b>Umbrales de notificación</b> → <b>Agregar</b> → pon el porcentaje (por ejemplo 80 %) → pestaña <b>Registro de eventos</b> (Event Log) → marca <b>Enviar una advertencia al registro de eventos</b>.</li>
+        <li>Elige el tipo: <b>Cuota máxima</b> (Hard quota: no deja pasar del límite) o <b>Cuota de advertencia</b> (Soft quota: deja pasar, sirve para avisos).</li>
+        <li>En <b>Umbrales de notificación</b> → <b>Agregar</b> → pon el porcentaje (por ejemplo 80 %) → pestaña <b>Registro de eventos</b> (Event Log) → marca <b>Enviar advertencia al registro de eventos</b>.</li>
         <li>Ve a <b>Cuotas</b> → <b>Crear cuota</b> → <b>Ruta de acceso de cuota</b> (Quota path): la carpeta local.</li>
         <li>Elige <b>Crear cuota en la ruta de acceso</b> (solo esa carpeta) o <b>Aplicar plantilla automáticamente y crear cuotas en subcarpetas nuevas y existentes</b> (una cuota para cada subcarpeta, por ejemplo una por usuario).</li>
         <li>En <b>Derivar propiedades de esta plantilla</b> elige la plantilla que has creado → <b>Crear</b>.</li>
@@ -1322,12 +1333,12 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     <div class="card">
       <h2>🚫 Paso a paso · filtro de archivos</h2>
       <ol class="steps">
-        <li>FSRM → <b>Administración de filtros de archivos</b> → <b>Grupos de archivos</b>.</li>
-        <li><b>Crear grupo de archivos</b> → añade las extensiones (<code>*.mp3</code>, <code>*.mp4</code>, <code>*.exe</code>…).</li>
+        <li>FSRM → <b>Administración del filtrado de archivos</b> → <b>Grupos de archivos</b>.</li>
+        <li><b>Crear grupo de archivos</b> → añade las extensiones (<code>*.mp3</code>, <code>*.mp4</code>, <code>*.exe</code>…). Para la práctica no hace falta: ya existen <b>Archivos de audio y vídeo</b> y <b>Archivos ejecutables</b>.</li>
         <li>Ve a <b>Plantillas de filtro de archivos</b> → <b>Crear plantilla</b>.</li>
         <li>Ponle <b>nombre</b> y elige el tipo: <b>Filtrado activo</b> (Active screening: no deja guardar) o <b>Filtrado pasivo</b> (Passive screening: deja guardar, sirve para avisos).</li>
         <li>Marca los <b>grupos de archivos</b> que incluye el filtro (el tuyo y los que hagan falta).</li>
-        <li>Pestaña <b>Registro de eventos</b> (Event Log) → <b>Enviar una advertencia al registro de eventos</b>, para que quede registro.</li>
+        <li>Pestaña <b>Registro de eventos</b> (Event Log) → <b>Enviar advertencia al registro de eventos</b>, para que quede registro.</li>
         <li>Ve a <b>Filtros de archivos</b> → <b>Crear filtro de archivos</b> → <b>Ruta de acceso</b> (File screen path) de la carpeta → <b>Derivar propiedades de esta plantilla</b> → tu plantilla.</li>
         <li>Prueba a guardar un archivo prohibido y busca el evento en el registro.</li>
       </ol>
@@ -1340,7 +1351,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
         <li><b>Visor de eventos</b> → <b>Registros de Windows</b> → <b>Aplicación</b>.</li>
         <li>Filtra por origen <b>SRMSVC</b>.</li>
         <li>Mira <b>ID</b> y <b>mensaje</b>: uno es el aviso de cuota y otro el bloqueo del archivo.</li>
-        <li>Apunta el ID: cambia según la versión de Windows, así que no vale copiarlo de otro servidor.</li>
+        <li>Apunta el ID de tu servidor. En la práctica 3.2 el aviso de cuota fue el <b>12325</b>.</li>
       </ol>
     </div>
 
@@ -1367,7 +1378,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       <ol class="steps">
         <li><b>Administrador del servidor</b> → <b>Agregar roles y características</b>.</li>
         <li>Roles → marca <b>Servicios de impresión y documentos</b>.</li>
-        <li>En <b>Servicios de función</b> marca <b>Servidor de impresión</b>.</li>
+        <li>En <b>Servicios de rol</b> marca <b>Servidor de impresión</b>.</li>
         <li><b>Instalar</b> y esperar.</li>
         <li>Comprueba que aparece <b>Herramientas → Administración de impresión</b>.</li>
       </ol>
@@ -1380,11 +1391,11 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
         <li><b>Administración de impresión</b> (Print Management) → <b>Servidores de impresión</b> (Print Servers) → tu servidor → <b>Impresoras</b> (Printers).</li>
         <li>Clic derecho → <b>Agregar impresora</b> (Add Printer).</li>
         <li>Elige la segunda opción: <b>Agregar una impresora IPP, TCP/IP o de servicios web por dirección IP o nombre de host</b> (Add an IPP, TCP/IP, or Web Services Printer by IP address or hostname).</li>
-        <li>Tipo <b>Dispositivo TCP/IP</b> (TCP/IP Device) y escribe la <b>IP</b> de la impresora. <b>Desmarca</b> «Detectar automáticamente el controlador de impresora que se usará» (Auto detect the printer driver to use).</li>
+        <li>Tipo <b>Dispositivo TCP/IP</b> (TCP/IP Device) y escribe la <b>IP</b> de la impresora. <b>Desmarca</b> «Detectar automáticamente qué controlador de impresora se debe usar» (Auto detect the printer driver to use).</li>
         <li>Windows la busca aunque no exista: puede tardar unos minutos.</li>
         <li>Como no la encuentra, pide el tipo de dispositivo: <b>Estándar</b> (Standard) → <b>Generic Network Card</b>.</li>
-        <li>Elige <b>Instalar un controlador nuevo</b> (Install a new driver) → <b>Usar disco…</b> (Have Disk…) → <b>Examinar</b> (Browse…) → la carpeta del driver descomprimida → el archivo <code>.inf</code>. Verás que ya detecta el modelo → <b>Siguiente</b>.</li>
-        <li>Pon el <b>nombre</b> de la impresora y, en ese mismo paso, ya puedes <b>compartirla</b>.</li>
+        <li>Elige <b>Instalar un nuevo controlador</b> (Install a new driver) → <b>Usar disco…</b> (Have Disk…) → <b>Examinar</b> (Browse…) → la carpeta del driver descomprimida → el archivo <code>.inf</code>. Verás que ya detecta el modelo → <b>Siguiente</b>.</li>
+        <li>Pon el <b>nombre</b> de la impresora y, en ese mismo paso, marca <b>Compartir esta impresora</b>. Cambia también el campo <b>Recurso compartido</b>: viene con el nombre del modelo.</li>
         <li>Si quieres que además se anuncie en el directorio: clic derecho → <b>Mostrar en el directorio</b> (List in Directory).</li>
       </ol>
       <div class="tip-box">💡 Con una impresora <b>que existe de verdad</b> el proceso es parecido, pero como la encuentra en la red muchos pasos son más sencillos o se hacen solos (PPT 3.3, diapo 12).</div>
@@ -1395,16 +1406,16 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     <div class="card">
       <h2>🖱️ Paso a paso · compartir y dar permisos</h2>
       <ol class="steps">
-        <li>Clic derecho en la impresora → <b>Propiedades de la impresora</b> → pestaña <b>Compartir</b>.</li>
+        <li>En <b>Administración de impresión</b>, clic derecho en la impresora → <b>Propiedades</b> → pestaña <b>Compartir</b>.</li>
         <li>Marca <b>Compartir esta impresora</b> y ponle el nombre de red.</li>
         <li>Pestaña <b>Seguridad</b> → añade los grupos con el permiso que toque.</li>
-        <li>Pestaña <b>Opciones avanzadas</b> → <b>Seguridad</b> → permisos finos si hace falta.</li>
+        <li>En la misma pestaña <b>Seguridad</b>, botón <b>Opciones avanzadas</b> → permisos finos si hace falta.</li>
       </ol>
       <table style="margin-top:10px">
         <tr><th>Permiso</th><th>Qué deja</th></tr>
         <tr><td><b>Imprimir</b></td><td>Enviar documentos. El normal para los usuarios.</td></tr>
         <tr><td><b>Administrar documentos</b></td><td>Ver y cancelar los trabajos de todos.</td></tr>
-        <tr><td><b>Administrar impresora</b></td><td>Cambiar configuración, permisos y compartir. Solo administración.</td></tr>
+        <tr><td><b>Administrar esta impresora</b></td><td>Cambiar configuración, permisos y compartir. Solo administración.</td></tr>
       </table>
       <div class="tip-box">💡 Las impresoras <b>solo tienen permisos locales</b>: no hay «permiso de recurso» como en las carpetas. Lo que pongas aquí es lo que vale.</div>
       <div class="tip-box">💡 Desde la cola puedes <b>pausar</b> la impresión, ver <b>quién</b> envió cada documento, cancelar trabajos y cambiar las <b>preferencias de impresión</b> por defecto.</div>
@@ -1420,7 +1431,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
         <li>En el cliente: <code>gpupdate /force</code> y comprobar que aparece.</li>
       </ol>
       <div class="tip-box">💡 Alternativa equivalente: crear la GPO en <code>gpmc.msc</code> y usar <b>Preferencias → Asignaciones de impresoras</b> con acción <b>Actualizar</b> y la ruta <code>\\SERVIDOR\Impresora</code>.</div>
-      <div class="tip-box">💡 La GPO hace dos cosas: reparte la impresora y, si la configuras, limita quién puede instalar controladores. Se hace en <b>Plantillas administrativas → Impresoras → Restricciones de Point and Print</b>.</div>
+      <div class="tip-box">💡 La GPO hace dos cosas: reparte la impresora y, si la configuras, limita quién puede instalar controladores. Se hace con <b>Cargar y descargar controladores de dispositivo</b>: lo tienes más abajo, en «Restringir quién puede añadir impresoras».</div>
     </div>
 
     <div class="card">
@@ -1432,40 +1443,24 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
         <li>Pide credenciales de alguien que pueda añadirla.</li>
         <li>Imprime una página de prueba y mira la <b>cola en el servidor</b>: el trabajo tiene que llegar.</li>
       </ol>
-      <div class="tip-box">💡 Publicarla en el directorio (<b>Enumerar en el directorio</b>) hace que aparezca en esa búsqueda sin escribir la ruta.</div>
+      <div class="tip-box">💡 Publicarla en el directorio (<b>Mostrar en el directorio</b>) hace que aparezca en esa búsqueda sin escribir la ruta.</div>
     </div>
 
     <div class="card">
       <h2>🔒 Restringir quién puede añadir impresoras</h2>
-      <div class="src-badge">Fuente: enunciado de aula · no está en el PPT</div>
+      <div class="src-badge">Fuente: práctica 3.3, ejercicio 2 · no está en el PPT</div>
       <p class="cmd-desc">Sirve cuando quieres que los usuarios impriman pero no instalen controladores por su cuenta. Se hace con una directiva de grupo sobre el equipo.</p>
       <ol class="steps">
         <li>Abre <code>gpmc.msc</code> y edita la GPO de la impresora (o crea una).</li>
-        <li><b>Configuración del equipo</b> → <b>Directivas</b> → <b>Plantillas administrativas</b> → <b>Impresoras</b>.</li>
-        <li>Abre <b>Restricciones de Point and Print</b> y actívala.</li>
-        <li>En <b>Usuarios que pueden instalar controladores para estas impresoras</b> añade el grupo de administración.</li>
-        <li>En <b>Servidores</b> escribe el nombre del servidor de impresión.</li>
+        <li><b>Configuración del equipo</b> → <b>Directivas</b> → <b>Configuración de Windows</b> → <b>Configuración de seguridad</b> → <b>Directivas locales</b> → <b>Asignación de derechos de usuario</b>.</li>
+        <li>Abre <b>Cargar y descargar controladores de dispositivo</b> y marca <b>Definir esta configuración de directiva</b>.</li>
+        <li><b>Agregar usuario o grupo…</b> → añade <b>sysadmins</b> y <b>Administradores</b> → <b>Aceptar</b>.</li>
         <li>En el cliente: <code>gpupdate /force</code> y reiniciar.</li>
       </ol>
-      <div class="tip-box">💡 El resultado: el usuario puede imprimir en la impresora desplegada, pero no puede añadir otra ni cargar un driver nuevo.</div>
+      <div class="tip-box">💡 El resultado: los usuarios imprimen en la impresora desplegada, pero solo sysadmins y los administradores pueden cargar controladores de impresora.</div>
     </div>
 
-    <div class="card">
-      <h2>🩺 Error 0x0000011 al conectar desde el cliente</h2>
-      <div class="src-badge">Fuente: enunciado de aula · no está en el PPT</div>
-      <p class="cmd-desc">El cliente no consigue conectar con la impresora del servidor. Se arregla en el <b>servidor</b>, no en el cliente.</p>
-      <div class="grid-2">
-        <div class="mini-card"><b>Causa</b><p>Windows exige firmar y cifrar la conexión RPC. Si el cliente no lo admite, la conexión se rechaza.</p></div>
-        <div class="mini-card"><b>Solución</b><p>Poner <code>RpcAuthnLevelPrivacyEnabled = 0</code> y reiniciar el servicio <strong>Spooler</strong>.</p></div>
-      </div>
-      <ol class="steps" style="margin-top:12px">
-        <li>En el servidor, abre PowerShell <b>como administrador</b>.</li>
-        <li>Ejecuta la orden del comando <b>11</b> de esta pestaña.</li>
-        <li>Reinicia el servicio: <code>Restart-Service Spooler</code>.</li>
-        <li>En el cliente, vuelve a añadir la impresora por <code>\\SERVIDOR\Impresora</code>.</li>
-      </ol>
-      <div class="warn-box">⚠️ Es un ajuste de compatibilidad del aula. Si el profesor pregunta el motivo, es exactamente eso: el servidor rechazaba la conexión por la seguridad RPC.</div>
-    </div>
+    <div class="tip-box">🩺 ¿El cliente da el error <b>0x0000011b</b> al conectar con la impresora? Tiene su propio apartado: pestaña <b>🩺 Error 0x0000011b</b>.</div>
 
     <h2 style="font-size:1.05rem;color:#fff;margin:20px 0 10px">⌨️ Comandos de impresión</h2>
 
@@ -1538,14 +1533,15 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       <h2>🖱️ Paso a paso · añadir la impresora</h2>
       <ol class="steps">
         <li>Comprueba que tu usuario está en el grupo <code>lpadmin</code> (<code>groups</code>).</li>
-        <li><b>Añadir impresora</b> (Add printer) → impresora de red de Windows (Samba).</li>
-        <li>Escribe la dirección: <code>smb://IP_SERVIDOR/nombre-de-la-impresora</code>.</li>
+        <li><b>Configuración</b> (Settings) → <b>Impresoras</b> (Printers) → <b>Añadir impresora</b> (Add Printer…).</li>
+        <li>Abajo escribe la dirección: <code>smb://IP_SERVIDOR/nombre-de-la-impresora</code>. En la práctica bastó con <code>//IP_SERVIDOR</code>.</li>
+        <li>Si pone que el servidor pide autenticación, pulsa <b>Desbloquear</b> (Unlock), escribe usuario y contraseña del dominio, elige <b>Departament-1</b> y pulsa <b>Añadir</b> (Add).</li>
         <li>En <b>Autenticación</b> elige si cada usuario pone sus credenciales o si se usan siempre las mismas para todos.</li>
-        <li>Elige un driver de la impresora <b>compatible con Linux</b> e instálalo si hace falta.</li>
+        <li>Elige un driver de la impresora <b>compatible con Linux</b> e instálalo si hace falta. En la práctica: <b>Generic</b> → <b>Generic PostScript Printer</b>.</li>
         <li>Ponle el <b>nombre</b> con el que se verá en Ubuntu.</li>
-        <li>Imprime una página de prueba y mírala en la cola del servidor.</li>
+        <li>Imprime una página de prueba. Si el trabajo se queda esperando, pulsa <b>Authenticate</b> y pon las credenciales. Después míralo en la cola del servidor.</li>
       </ol>
-      <div class="tip-box">💡 <span class="src-badge" style="margin:0">Extra · no sale en los apuntes</span> Por comando: <code>lpadmin -p Nombre -v smb://IP/recurso -m everywhere</code>.</div>
+      <div class="tip-box">💡 <span class="src-badge" style="margin:0">Extra · no sale en los apuntes</span> Por comando: lo tienes en <b>U10</b>, más abajo.</div>
     </div>
 
     <h2 style="font-size:1.05rem;color:#fff;margin:20px 0 10px">⌨️ Comandos para Ubuntu</h2>
@@ -1571,14 +1567,14 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     <div class="card">
       <h2>🪜 El orden de comprobación</h2>
       <ol class="steps">
-        <li><b>¿Hay red?</b> <code>ping IP</code> y <code>ping SERVIDOR</code>.</li>
-        <li><b>¿Resuelve el nombre?</b> <code>nslookup SERVIDOR</code>.</li>
-        <li><b>¿Existe el recurso?</b> <code>net view \\SERVIDOR</code> o <code>Get-SmbShare</code>.</li>
-        <li><b>¿Quién entra?</b> <code>Get-SmbShareAccess</code> y <code>icacls</code>.</li>
-        <li><b>¿El usuario está en el grupo?</b> <code>whoami /groups</code>.</li>
-        <li><b>¿La directiva se aplicó?</b> <code>gpresult /r</code>.</li>
+        <li><b>¿Hay red?</b> <code>ping IP</code> y <code>ping SERVIDOR</code>. <i>Por gráfico:</i> abre <code>\\IP</code> en el explorador.</li>
+        <li><b>¿Resuelve el nombre?</b> <code>nslookup SERVIDOR</code>. <i>Por gráfico:</i> abre <code>\\SERVIDOR</code>; si con la IP va y con el nombre no, falla el DNS.</li>
+        <li><b>¿Existe el recurso?</b> <code>net view \\SERVIDOR</code> o <code>Get-SmbShare</code>. <i>Por gráfico:</i> Administración de equipos → Carpetas compartidas → Recursos compartidos.</li>
+        <li><b>¿Quién entra?</b> <code>Get-SmbShareAccess</code> y <code>icacls</code>. <i>Por gráfico:</i> Opciones avanzadas de seguridad → Acceso efectivo.</li>
+        <li><b>¿El usuario está en el grupo?</b> <code>whoami /groups</code>. <i>Por gráfico:</i> Usuarios y equipos de Active Directory → usuario → Propiedades → Miembro de.</li>
+        <li><b>¿La directiva se aplicó?</b> <code>gpresult /r</code>. <i>Por gráfico:</i> ejecuta <code>rsop.msc</code> en el cliente (extra, no sale en los apuntes).</li>
       </ol>
-      <div class="tip-box">💡 Si el problema es de una unidad que no aparece, revisa primero el <b>Destino</b> de la GPO y luego <code>gpresult</code>.</div>
+      <div class="tip-box">💡 Si el problema es de una unidad que no aparece, revisa primero los <b>Destinatarios</b> de la GPO y luego <code>gpresult</code>.</div>
     </div>
 
     <h2 style="font-size:1.05rem;color:#fff;margin:20px 0 10px">⌨️ Comandos de diagnóstico</h2>
@@ -1608,6 +1604,43 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     </div>
   </div>
 
+  <div class="tab-panel hidden" id="panel-t11b">
+    <div class="goal-box">
+      <b>👉 Úsalo cuando…</b>
+      <p>…al añadir en el cliente Windows la impresora compartida del servidor, Windows no conecta y muestra el error <code>0x0000011b</code>.</p>
+    </div>
+
+    <div class="src-badge" style="margin:0 0 12px">Extra · no sale en los apuntes ni en los enunciados</div>
+
+    <div class="card">
+      <h2>❌ Qué error es</h2>
+      <table>
+        <tr><th>Dato</th><th>Explicación</th></tr>
+        <tr><td><b>Código</b></td><td><code>0x0000011b</code></td></tr>
+        <tr><td><b>Dónde sale</b></td><td>En el <b>cliente</b> Windows, al conectarse a <code>\\SERVIDOR\Impresora</code>.</td></tr>
+        <tr><td><b>Por qué</b></td><td>El servidor exige una conexión <b>RPC cifrada</b> para usar la impresora. Si el cliente no la admite, por ejemplo porque le faltan actualizaciones, la conexión se rechaza.</td></tr>
+        <tr><td><b>Dónde se arregla</b></td><td>En el <b>servidor</b>, no en el cliente.</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ Cómo se arregla</h2>
+      <ol class="steps">
+        <li>Instala las actualizaciones de Windows en el servidor y en el cliente, y vuelve a probar.</li>
+        <li>Si sigue igual, en el <b>servidor</b> pon a <b>0</b> el valor <code>RpcAuthnLevelPrivacyEnabled</code> del registro (comando 1).</li>
+        <li>Comprueba que se ha guardado (comando 2).</li>
+        <li>Reinicia la <b>cola de impresión</b> (comando 3).</li>
+        <li>En el <b>cliente</b>, vuelve a añadir la impresora (comando 4).</li>
+      </ol>
+      <div class="warn-box">⚠️ Esto baja la seguridad del servidor de impresión. Úsalo solo en la máquina de prácticas y solo si te sale ese error. Para deshacerlo, comando 5.</div>
+    </div>
+
+    <h2 style="font-size:1.05rem;color:#fff;margin:20px 0 10px">⌨️ Comandos para arreglarlo</h2>
+    <p class="cmd-desc">Abre CMD o PowerShell <b>como administrador</b>. Debajo de cada comando tienes cómo se hace por gráfico.</p>
+
+    <div id="cmds-t11b"></div>
+  </div>
+
   <div class="tab-panel hidden" id="panel-tprac">
     <div class="goal-box">
       <b>👉 Úsalo cuando…</b>
@@ -1635,17 +1668,17 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       <h2>3.2 · Recursos compartidos y unidades de red</h2>
       <table>
         <tr><th>Recurso</th><th>Carpeta local</th><th>Permiso de recurso</th><th>Unidad (GPO)</th></tr>
-        <tr><td><b>Direccio</b></td><td><code>G:\Shares\Management</code></td><td>direccio: <b>Control total</b></td><td><b>M:</b> «Direccio», <b>solo</b> para el grupo de dirección</td></tr>
-        <tr><td><b>Profes</b></td><td><code>G:\Shares\Professorat</code></td><td>Everyone (All): <b>Control total</b></td><td><b>N:</b> «Professorat», todos los usuarios del dominio</td></tr>
-        <tr><td><b>Info</b></td><td><code>G:\Public</code></td><td>Everyone (All): <b>Leer</b></td><td><b>O:</b> «Info», todos los usuarios (puede ir en la misma GPO que N)</td></tr>
+        <tr><td><b>Direccio</b></td><td><code>G:\Shares\Management</code></td><td>direccio: <b>Control total</b></td><td><b>M:</b> «Direccio», <b>solo</b> para dirección (el enunciado dice «management»; en la lista de grupos es <b>direccio</b>)</td></tr>
+        <tr><td><b>Profes</b></td><td><code>G:\Shares\Professorat</code></td><td>Todos (Everyone): <b>Control total</b></td><td><b>N:</b> «Professorat», todos los usuarios del dominio</td></tr>
+        <tr><td><b>Info</b></td><td><code>G:\Public</code></td><td>Todos (Everyone): <b>Leer</b></td><td><b>O:</b> «Info», todos los usuarios (puede ir en la misma GPO que N)</td></tr>
         <tr><td><b>IT$</b></td><td><code>G:\sysadmins</code></td><td>sysadmins: <b>Control total</b></td><td>Sin unidad. <b>Invisible</b> y creado con <b>PowerShell en un script</b>.</td></tr>
       </table>
       <ol class="steps" style="margin-top:12px">
         <li>Direccio, Profes e Info: con <b>Server Manager</b>. Documenta los pasos de uno y captura la pestaña <b>Share</b> de las <b>Opciones avanzadas de seguridad</b> de cada uno.</li>
-        <li>IT$: script <code>.ps1</code> con <code>New-SmbShare -Name "IT$" -Path "G:\sysadmins" -FullAccess "DOMINI\sysadmins"</code>. Explica los tres parámetros y captura el resultado.</li>
+        <li>IT$: script <code>.ps1</code> con <code>New-SmbShare -Name "IT$" -Path "G:\sysadmins" -FullAccess "DOMINIO\sysadmins"</code>. Explica los tres parámetros y captura el resultado.</li>
         <li>Comprueba que IT$ <b>no sale</b> al abrir <code>\\SERVIDOR</code> pero sí en <b>Administración de equipos → Carpetas compartidas</b>.</li>
         <li>Crea la GPO (por ejemplo <code>GPO_Unitats_Xarxa</code>) con las unidades M, N y O: acción <b>Actualizar</b>, ruta, <b>etiqueta</b> y letra.</li>
-        <li>En M, pestaña <b>Común</b> → <b>Destino de nivel de elemento</b> → grupo de seguridad. En N y O no se limita.</li>
+        <li>En M, pestaña <b>Comunes</b> → <b>Destinatarios de nivel de elemento</b> → grupo de seguridad. En N y O no se limita.</li>
       </ol>
     </div>
 
@@ -1653,11 +1686,11 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       <h2>❓ Las dos preguntas de la práctica 3.2</h2>
       <details open>
         <summary>¿Los usuarios pueden modificar archivos de la carpeta Info? ¿Por qué?</summary>
-        <p><b>No.</b> En NTFS, Domain Users tiene <b>Modificar</b> en <code>G:\Public</code>, pero el recurso <b>Info</b> solo da <b>Leer</b> a Everyone. Entre el permiso local y el remoto <b>se aplica siempre el más restrictivo</b>, así que desde la red solo pueden leer. El <b>acceso efectivo</b> lo demuestra: escribir y borrar salen con el motivo <b>Limitado por: recurso compartido</b> (Access limited by: Share).</p>
+        <p><b>No.</b> En NTFS, Domain Users tiene <b>Modificar</b> en <code>G:\Public</code>, pero el recurso <b>Info</b> solo da <b>Leer</b> a Todos (Everyone). Entre el permiso local y el remoto <b>se aplica siempre el más restrictivo</b>, así que desde la red solo pueden leer. El <b>acceso efectivo</b> lo demuestra: escribir y borrar salen con el motivo <b>Acceso limitado por: Compartir</b> (Access limited by: Share).</p>
       </details>
       <details open>
         <summary>En Profes todos tienen Control total remoto. ¿Un profesor puede modificar cualquier archivo, también los de otros? ¿Por qué?</summary>
-        <p><b>No.</b> El Control total del recurso solo abre la puerta; manda el más restrictivo, que aquí es el <b>NTFS</b>. En <code>Professorat</code> el grupo professorat solo tiene <b>Crear archivos / escribir datos</b> en la carpeta, y <b>CREATOR OWNER</b> tiene <b>Modificar</b> en los archivos. Así, cada profesor es propietario de lo que crea y solo puede modificar <b>sus</b> archivos. Se comprueba en el servidor: el propietario del archivo es el usuario que lo creó (por ejemplo nparets).</p>
+        <p><b>No.</b> El Control total del recurso solo abre la puerta; manda el más restrictivo, que aquí es el <b>NTFS</b>. En <code>Professorat</code> el grupo professorat solo tiene <b>Crear archivos / escribir datos</b> en la carpeta, y <b>CREATOR OWNER</b> tiene <b>Modificar</b> en los archivos. Así, cada profesor es propietario de lo que crea y solo puede modificar <b>sus</b> archivos. Se comprueba en el servidor: el propietario del archivo es el usuario que lo creó (por ejemplo nparets). <b>Excepción:</b> crovirola también es de <b>direccio</b>, que tiene Modificar en todo, así que sí puede cambiar los de otros.</p>
       </details>
       <div class="tip-box">💡 Si al abrir <b>Profes</b> con un profesor sale «no tienes permiso», es por lo mismo: professorat no tiene permiso para <b>ver el contenido</b> de la carpeta, solo para crear archivos en ella.</div>
     </div>
@@ -1666,11 +1699,11 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       <h2>🩺 La unidad M (Direccio) no aparece</h2>
       <p class="cmd-desc">Pasó en la práctica: con el administrador salían N y O, pero no M. Revisa en este orden:</p>
       <ol class="steps">
-        <li><b>¿El usuario está en el grupo del destino?</b> El grupo del dominio se llama <b>direccio</b> y su único miembro es <b>crovirola</b>. El administrador <b>no</b> está dentro, así que es normal que no vea M. Prueba con <b>crovirola</b>.</li>
-        <li><b>¿El grupo del destino de nivel de elemento existe?</b> Si en el destino pusiste un grupo que no existe en el dominio (por ejemplo «management» en vez de «direccio»), la unidad no sale a nadie. Elige el grupo con <b>…</b> en vez de escribirlo.</li>
-        <li><b>¿Está marcado el contexto del usuario?</b> Pestaña <b>Común</b> → <b>Ejecutar en el contexto de seguridad del usuario que inició la sesión</b>.</li>
+        <li><b>¿El usuario puede entrar al recurso?</b> Es lo más probable: <b>Direccio</b> solo está compartido con el grupo <b>direccio</b> y el administrador no está dentro, así que la unidad no se le monta. Pruébalo abriendo <code>\\SERVIDOR\Direccio</code> y entra con <b>crovirola</b>, que sí es de direccio.</li>
+        <li><b>¿Los destinatarios son el mismo grupo?</b> En la práctica la unidad se filtró por <b>management</b> y el recurso por <b>direccio</b>: con dos grupos distintos, el usuario tiene que estar en los dos. Lo más limpio es usar <b>direccio</b> en ambos sitios.</li>
+        <li><b>¿Está marcado el contexto del usuario?</b> Pestaña <b>Comunes</b> → <b>Ejecutar en contexto seg. usuario con sesión iniciada</b>.</li>
         <li><b>¿Se ha refrescado?</b> Tras añadir a alguien a un grupo, hay que <b>cerrar sesión y volver a entrar</b>. En el cliente: <code>gpupdate /force</code> y <code>gpresult /r</code>.</li>
-        <li><b>¿Puede entrar al recurso?</b> Si el usuario no tiene permiso en <b>Direccio</b>, la unidad tampoco se monta. Pruébalo abriendo <code>\\SERVIDOR\Direccio</code>.</li>
+        <li><b>¿La letra está libre?</b> Si el cliente ya usa M: para otra cosa, cámbiala.</li>
       </ol>
     </div>
 
@@ -1688,7 +1721,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
         <li>Prueba el filtro: intenta guardar un <code>.mp3</code>, <code>.mp4</code> o <code>.exe</code>.</li>
         <li><b>Visor de eventos → Registros de Windows → Aplicación</b>, origen <b>SRMSVC</b>, y apunta los dos <b>ID</b>.</li>
       </ol>
-      <div class="tip-box">💡 En Windows Server los ID habituales de SRMSVC son <b>12325</b> (se ha superado el umbral de cuota) y <b>8215</b> (un usuario ha intentado guardar un archivo bloqueado). Confírmalos en tu servidor antes de apuntarlos.</div>
+      <div class="tip-box">💡 En la práctica el aviso de cuota salió con el ID <b>12325</b>. El del filtro no quedó apuntado: suele ser el <b>8215</b> (extra, no sale en los apuntes), así que guarda un archivo prohibido y confírmalo en tu servidor.</div>
       <div class="tip-box">💡 FSRM ya trae grupos de archivos hechos, como <b>Archivos de audio y vídeo</b> y <b>Archivos ejecutables</b>. Puedes marcar los dos en la plantilla de filtro en vez de crear uno nuevo.</div>
     </div>
 
@@ -1707,7 +1740,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
         <li>Permisos de la tabla en <b>Propiedades → Seguridad</b> de la impresora.</li>
         <li>Copia la carpeta del driver (compatible con Windows 10) en <code>\\SERVIDOR\print$</code>.</li>
         <li><b>GPO nueva</b>: clic derecho en la impresora → <b>Implementar con directiva de grupo</b> → aplicar <b>a los equipos</b> (así sale en todas las máquinas para todos los usuarios) y vincular la GPO al dominio.</li>
-        <li>En la misma GPO: que <b>solo sysadmins</b> pueda añadir impresoras en los equipos del dominio (Restricciones de Point and Print o la directiva de instalación de drivers, en la pestaña Impresoras).</li>
+        <li>En la misma GPO: que <b>solo sysadmins</b> pueda añadir impresoras en los equipos del dominio (directiva <b>Cargar y descargar controladores de dispositivo</b>; los pasos están en 🛠️ 4 · Impresoras).</li>
         <li>Comprobación: entra en el Windows 10 con <b>crovirola</b>, imprime y, en el servidor con el administrador, abre la <b>cola de impresión</b>: tiene que estar el documento de crovirola.</li>
       </ol>
     </div>
@@ -1716,12 +1749,12 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       <h2>3.4 · Cliente Ubuntu</h2>
       <ol class="steps">
         <li>Instala los paquetes y abre los recursos desde el <b>explorador de archivos</b> con un usuario del dominio (<code>smb://IP/recurso</code>).</li>
-        <li>Prueba los permisos igual que en Windows, cuanto más completo mejor: en <b>Info</b> solo leer; en <b>Profes</b> crear un archivo y no poder modificar el de otro; en <b>Direccio</b> entrar solo con crovirola…</li>
+        <li>Prueba los permisos igual que en Windows, cuanto más completo mejor: en <b>Info</b> solo leer; en <b>Direccio</b> y <b>Profes</b>, entrar y modificar con <b>crovirola</b> (es de direccio) y ver que a <b>nparets</b> se le deniega abrirlas.</li>
         <li>Monta <b>Info</b> en <code>/mnt/Info</code> al <b>arrancar</b> (<code>/etc/CRED-SMB</code> + línea de <code>/etc/fstab</code> + <code>mount -a</code> + <code>systemctl daemon-reload</code>).</li>
         <li>Comprueba desde el servidor Windows que los cambios hechos desde Ubuntu se ven en las carpetas.</li>
         <li>Impresora: añade <b>Departament 1</b> por <code>smb://IP/Departament 1</code>, envía una <b>página de prueba</b> y mírala en la cola del servidor.</li>
       </ol>
-      <div class="warn-box">⚠️ Info es de <b>solo lectura</b> por red. Montada en <code>/mnt/Info</code> podrás ver los archivos pero no crearlos: no es un fallo del montaje. Para probar la escritura desde Ubuntu, usa <b>Profes</b>.</div>
+      <div class="warn-box">⚠️ Info es de <b>solo lectura</b> por red. Montada en <code>/mnt/Info</code> podrás ver los archivos pero no crearlos: no es un fallo del montaje. Para probar la escritura desde Ubuntu, usa <b>Profes</b> con <b>crovirola</b>. En la práctica se hizo en <b>Personals</b>.</div>
     </div>
   </div>
 
@@ -1810,6 +1843,129 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
 └── <span class="prot">📁 Privada</span>      → recurso oculto (acaba en $) · solo ${esc(adm)}`;
   }
 
+  // ===== CÓMO SE HACE POR GRÁFICO =====
+  // Lista = pasos por ventanas. Texto = no hay ventana equivalente.
+  const ADV = 'Clic derecho en la carpeta → <b>Propiedades</b> → <b>Seguridad</b> → <b>Opciones avanzadas</b>.';
+  const SHARES = '<b>Administrador del servidor</b> → <b>Servicios de archivos y almacenamiento</b> → <b>Recursos compartidos</b>.';
+  const NEWSHARE = '<b>TAREAS</b> → <b>Nuevo recurso compartido…</b> → <b>Recurso compartido SMB - Rápido</b>.';
+  const PM = '<b>Administrador del servidor</b> → <b>Herramientas</b> → <b>Administración de impresión</b> → <b>Servidores de impresión</b> → tu servidor';
+  const FSRM = '<b>Herramientas</b> → <b>Administrador de recursos del servidor de archivos</b>';
+  const DISK = 'Abre <b>Administración de discos</b> (<code>diskmgmt.msc</code>).';
+  const GUI = {
+    'cmds-t0': {
+      '1': [DISK, 'Arriba ves los volúmenes con su letra y formato; abajo, los discos. Si el nuevo pone <b>Sin inicializar</b>, falta inicializarlo.'],
+      '2': [DISK, 'Clic derecho sobre el nombre del disco nuevo (abajo a la izquierda) → <b>Inicializar disco</b>.', 'Elige <b>GPT</b> → <b>Aceptar</b>.'],
+      '3': [DISK, 'Clic derecho en el espacio <b>No asignado</b> → <b>Nuevo volumen simple…</b> → <b>Siguiente</b>.', 'Deja el tamaño máximo y asigna la letra <b>G</b>.'],
+      '4': ['Es el último paso del mismo asistente: sistema de archivos <b>NTFS</b>, etiqueta <b>Data</b> y <b>Formato rápido</b> → <b>Finalizar</b>.', 'Si el volumen ya existe: clic derecho sobre él → <b>Formatear…</b> (borra lo que tenga).'],
+      '5': ['<b>Este equipo</b> → clic derecho en <b>C:</b> → <b>Propiedades</b> → pestaña <b>Herramientas</b>.', 'En <b>Comprobación de errores</b> pulsa <b>Comprobar</b>.'],
+      '6': ['Abre <b>G:</b> en el explorador → clic derecho → <b>Nuevo</b> → <b>Carpeta</b>: <b>Shares</b>, <b>Public</b> y <b>sysadmins</b>.', 'Entra en <b>Shares</b> y crea <b>Management</b> y <b>Professorat</b>.'],
+      '7': ['Abre <b>G:</b> y después <b>G:\\Shares</b> en el explorador y comprueba que están todas las carpetas.']
+    },
+    'cmds-t31': {
+      '1': [ADV, 'Arriba está el <b>Propietario</b> y debajo la lista de entradas con <b>Heredada de</b> y <b>Se aplica a</b>.'],
+      '2': [ADV, 'Es la misma información: columna <b>Acceso</b> y columna <b>Se aplica a</b>.'],
+      '3': ['Abre las <b>Opciones avanzadas</b> de cada subcarpeta.', 'Mira la columna <b>Heredada de</b>: si pone la carpeta madre (por ejemplo <code>G:\\Shares\\</code>), la herencia ha llegado.'],
+      '4': [ADV, '<b>Deshabilitar herencia</b> → <b>Quitar todos los permisos heredados de este objeto</b>.', 'Antes de aceptar, <b>Agregar</b> Administradores, SYSTEM y sysadmins con <b>Control total</b>.'],
+      '5': [ADV, '<b>Deshabilitar herencia</b> → <b>Convertir los permisos heredados en permisos explícitos en este objeto</b>.', '<b>Aceptar</b>.'],
+      '6': [ADV, '<b>Agregar</b> → <b>Seleccionar una entidad de seguridad</b> → escribe el grupo → <b>Comprobar nombres</b> → <b>Aceptar</b>.', 'Tipo <b>Permitir</b>, se aplica a <b>Esta carpeta, subcarpetas y archivos</b>, marca <b>Control total</b> → <b>Aceptar</b>.'],
+      '7': [ADV, '<b>Agregar</b> → <b>Seleccionar una entidad de seguridad</b> → <b>Usuarios del dominio</b>.', 'Se aplica a <b>Solo esta carpeta</b> y marca <b>Lectura y ejecución</b> → <b>Aceptar</b>.'],
+      '8': [ADV, 'Arriba, junto a <b>Propietario</b>, pulsa <b>Cambiar</b>.', 'Escribe <b>sysadmins</b> → <b>Comprobar nombres</b> → <b>Aceptar</b> → <b>Aplicar</b>.'],
+      '9': [ADV, '<b>Agregar</b> → <b>Seleccionar una entidad de seguridad</b> → <b>professorat</b>.', 'Se aplica a <b>Solo esta carpeta</b> → <b>Mostrar permisos avanzados</b>.', 'Pulsa <b>Borrar todo</b> y marca solo <b>Crear archivos / escribir datos</b> → <b>Aceptar</b>.'],
+      '10': [ADV, '<b>Agregar</b> → <b>Seleccionar una entidad de seguridad</b> → escribe <b>CREATOR OWNER</b>.', 'Se aplica a <b>Solo subcarpetas y archivos</b> y marca <b>Modificar</b> → <b>Aceptar</b>.'],
+      '11': ['Entra como administrador. ' + ADV, 'Junto a <b>Propietario</b> → <b>Cambiar</b> → pon tu cuenta o el grupo de administración.', 'Marca <b>Reemplazar propietario en subcontenedores y objetos</b> → <b>Aplicar</b>. Cierra y vuelve a abrir la ventana.'],
+      '12': [ADV, 'Selecciona la entrada que sobra → <b>Quitar</b> → <b>Aplicar</b>.', 'Si el botón no te deja, la entrada es <b>heredada</b>: quítala en la carpeta madre o deshabilita la herencia.'],
+      '13': [ADV, '<b>Agregar</b> → elige el grupo.', 'En <b>Tipo</b> cambia <b>Permitir</b> por <b>Denegar</b>, marca el permiso → <b>Aceptar</b> y confirma el aviso.']
+    },
+    'cmds-t32': {
+      '1': [SHARES, NEWSHARE, '<b>Escribir una ruta de acceso personalizada</b> → <code>G:\\Shares\\Management</code> → nombre <b>Direccio</b>.', 'En <b>Permisos</b>: <b>Personalizar permisos…</b> → pestaña <b>Compartir</b> → quita <b>Todos</b> y <b>Agrega</b> el grupo <b>direccio</b> con <b>Control total</b>.', '<b>Siguiente</b> → <b>Crear</b>.'],
+      '2': [SHARES, NEWSHARE, 'Ruta personalizada <code>G:\\Shares\\Professorat</code> → nombre <b>Profes</b>.', '<b>Personalizar permisos…</b> → pestaña <b>Compartir</b> → <b>Todos</b> con <b>Control total</b>.', '<b>Siguiente</b> → <b>Crear</b>.'],
+      '3': [SHARES, NEWSHARE, 'Ruta personalizada <code>G:\\Public</code> → nombre <b>Info</b>.', '<b>Personalizar permisos…</b> → pestaña <b>Compartir</b> → <b>Todos</b> → <b>Editar</b> → deja solo <b>Leer</b>.', '<b>Siguiente</b> → <b>Crear</b>.'],
+      '3b': [SHARES, NEWSHARE + ' Elige la carpeta y el nombre.', '<b>Personalizar permisos…</b> → pestaña <b>Compartir</b> → <b>Agregar</b> una entrada por grupo: uno con <b>Control total</b>, otro con <b>Cambiar</b> y otro con <b>Leer</b>.', '<b>Siguiente</b> → <b>Crear</b>.'],
+      '4': [SHARES, NEWSHARE, 'Ruta personalizada <code>G:\\sysadmins</code> → nombre <b>IT$</b> (con el <code>$</code> al final).', '<b>Personalizar permisos…</b> → pestaña <b>Compartir</b> → quita <b>Todos</b> y agrega <b>sysadmins</b> con <b>Control total</b> → <b>Crear</b>.', 'Ojo: en la práctica 3.2 este recurso se pide <b>con PowerShell</b>.'],
+      '5': ['<b>Herramientas</b> → <b>Administración de equipos</b> → <b>Carpetas compartidas</b> → <b>Recursos compartidos</b>.', 'Salen todos, también los ocultos, con su ruta.'],
+      '6': [SHARES, 'Clic derecho en el recurso → <b>Propiedades</b> → <b>Permisos</b> → <b>Personalizar permisos…</b> → pestaña <b>Compartir</b>.'],
+      '7': [SHARES, 'Clic derecho en el recurso → <b>Propiedades</b> → <b>Permisos</b> → <b>Personalizar permisos…</b> → pestaña <b>Compartir</b>.', '<b>Agregar</b>, <b>Editar</b> o <b>Quitar</b> la entrada → <b>Aceptar</b>.'],
+      '8': ['<b>Administración de equipos</b> → <b>Carpetas compartidas</b> → <b>Recursos compartidos</b>.', 'Clic derecho en el recurso → <b>Dejar de compartir</b> → <b>Sí</b>.'],
+      '9': ['Abre el explorador de archivos, escribe <code>\\\\SERVIDOR\\Recurso</code> en la barra de direcciones y pulsa Intro.'],
+      '10': ['<b>Este equipo</b> → pestaña <b>Equipo</b> → <b>Conectar a unidad de red</b>.', 'Elige la letra <b>M:</b>, escribe <code>\\\\SERVIDOR\\Recurso</code>, desmarca <b>Conectar de nuevo al iniciar sesión</b> → <b>Finalizar</b>.', 'Para quitarla: clic derecho en la unidad → <b>Desconectar</b>.'],
+      '11': ['<b>Herramientas</b> → <b>Administración de directivas de grupo</b>.', 'Clic derecho en tu dominio → <b>Crear un GPO en este dominio y vincularlo aquí…</b> → nombre <b>GPO_Unitats_Xarxa</b> → <b>Aceptar</b>.', 'Clic derecho en la GPO → <b>Editar</b> y sigue los pasos de «unidades que aparecen solas (GPO)» de esta pestaña.'],
+      '12': ['<b>Aplicar:</b> cierra la sesión y vuelve a entrar; si la directiva es de equipo, reinicia el cliente.', '<b>Comprobar:</b> en el cliente, Inicio → escribe <code>rsop.msc</code> → Intro. Para las unidades, mira directamente si salen en <b>Este equipo</b>.'],
+      '13': ['<b>Administración de equipos</b> → <b>Carpetas compartidas</b> → <b>Recursos compartidos</b>.', 'Clic derecho en el recurso → <b>Propiedades</b> → pestaña <b>General</b> → <b>Descripción</b> → <b>Aceptar</b>.'],
+      '14': ['En el cliente, escribe <code>\\\\SERVIDOR</code> en la barra del explorador.', 'Salen los recursos visibles; <b>IT$</b> no tiene que aparecer.']
+    },
+    'cmds-t33': {
+      '1': ['<b>Administrador del servidor</b> → <b>Administrar</b> → <b>Agregar roles y características</b> → <b>Siguiente</b> hasta <b>Roles de servidor</b>.', 'Despliega <b>Servicios de archivos y almacenamiento</b> → <b>Servicios de iSCSI y archivo</b> → marca <b>Administrador de recursos del servidor de archivos</b> → <b>Agregar características</b>.', '<b>Siguiente</b> → <b>Instalar</b>.'],
+      '2': [FSRM + ' → <b>Administración de cuotas</b> → <b>Plantillas de cuota</b> → <b>Crear plantilla de cuota…</b>', 'Nombre <b>Quota_100MB</b>, límite <b>100 MB</b>, tipo <b>Cuota máxima</b>.', '<b>Umbrales de notificación</b> → <b>Agregar…</b> → <b>80</b> % → pestaña <b>Registro de eventos</b> → <b>Enviar advertencia al registro de eventos</b> → <b>Aceptar</b>.'],
+      '3': [FSRM + ' → <b>Administración de cuotas</b> → <b>Cuotas</b> → <b>Crear cuota…</b>', 'Ruta <code>G:\\Shares\\Professorat</code> → <b>Crear cuota en la ruta de acceso</b>.', '<b>Derivar propiedades de esta plantilla de cuota</b> → elige la tuya → <b>Crear</b>.'],
+      '3b': [FSRM + ' → <b>Administración de cuotas</b> → <b>Cuotas</b> → <b>Crear cuota…</b>', 'Elige la carpeta madre y marca <b>Aplicar plantilla autom. y crear cuotas en subcarpetas nuevas y existentes</b>.', 'Elige la plantilla → <b>Crear</b>.'],
+      '4': [FSRM + ' → <b>Administración de cuotas</b> → <b>Cuotas</b>.', 'La lista muestra la ruta, el % usado, el límite y el tipo de cuota.'],
+      '5': [FSRM + ' → <b>Administración del filtrado de archivos</b> → <b>Grupos de archivos</b> → <b>Crear grupo de archivos…</b>', 'Nombre <b>Multimedia</b>; en <b>Archivos que se incluirán</b> añade <code>*.mp3</code>, <code>*.mp4</code>, <code>*.exe</code>… → <b>Aceptar</b>.', 'En la práctica no hizo falta: se usaron <b>Archivos de audio y vídeo</b> y <b>Archivos ejecutables</b>, que ya existen.'],
+      '6': [FSRM + ' → <b>Administración del filtrado de archivos</b> → <b>Plantillas de filtro de archivos</b> → <b>Crear plantilla de filtro de archivos…</b>', 'Nombre, <b>Filtrado activo</b> y marca los grupos de audio y vídeo y ejecutables.', 'Pestaña <b>Registro de eventos</b> → <b>Enviar advertencia al registro de eventos</b> → <b>Aceptar</b>.'],
+      '7': [FSRM + ' → <b>Administración del filtrado de archivos</b> → <b>Filtros de archivos</b> → <b>Crear filtro de archivos…</b>', 'Ruta <code>G:\\Shares\\Professorat</code> → <b>Derivar propiedades de esta plantilla</b> → elige la tuya → <b>Crear</b>.'],
+      '8': [FSRM + ' → <b>Administración del filtrado de archivos</b> → <b>Filtros de archivos</b>.', 'Comprueba la ruta y que <b>Tipo de filtrado</b> pone <b>Activo</b>.'],
+      '9': ['Copia en la carpeta con el explorador cualquier archivo de entre <b>81 y 99 MB</b> que no sea audio, vídeo ni ejecutable (por ejemplo un <code>.zip</code>).'],
+      '10': ['<b>Herramientas</b> → <b>Visor de eventos</b> → <b>Registros de Windows</b> → <b>Aplicación</b>.', 'A la derecha, <b>Filtrar registro actual…</b> → <b>Orígenes del evento</b>: <b>SRMSVC</b> → <b>Aceptar</b>.', 'Mira la columna <b>Id. del evento</b> y el mensaje de abajo.']
+    },
+    'cmds-t34': {
+      '1': ['<b>Administrador del servidor</b> → <b>Administrar</b> → <b>Agregar roles y características</b>.', 'Marca <b>Servicios de impresión y documentos</b> → en <b>Servicios de rol</b>, <b>Servidor de impresión</b> → <b>Instalar</b>.'],
+      '2': [PM + ' → clic derecho en <b>Puertos</b> → <b>Agregar puerto…</b>', '<b>Standard TCP/IP Port</b> → <b>Puerto nuevo…</b> → escribe la IP → <b>Siguiente</b> hasta el final.', 'No hace falta si usas el asistente de añadir impresora: crea el puerto él solo.'],
+      '3': [PM + ' → <b>Controladores</b>.'],
+      '4': [PM + ' → clic derecho en <b>Controladores</b> → <b>Agregar controlador…</b>', 'Elige <b>x64</b> → <b>Usar disco…</b> → <b>Examinar…</b> → el archivo <code>.inf</code> → <b>Aceptar</b> → <b>Finalizar</b>.'],
+      '5': [PM + ' → clic derecho en <b>Impresoras</b> → <b>Agregar impresora…</b>', 'Segunda opción (IPP, TCP/IP…) → <b>Dispositivo TCP/IP</b>, la IP y desmarca la detección automática.', '<b>Estándar</b> → <b>Generic Network Card</b> → <b>Instalar un nuevo controlador</b> → <b>Usar disco…</b> → el <code>.inf</code>.', 'Nombre <b>Departament 1</b>, marca <b>Compartir esta impresora</b> y pon el mismo nombre en <b>Recurso compartido</b>.'],
+      '6': [PM + ' → <b>Impresoras</b> → clic derecho en la impresora → <b>Propiedades</b>.', 'Pestaña <b>Compartir</b>: si está compartida. Pestaña <b>Puertos</b>: la IP. Pestaña <b>Opciones avanzadas</b>: el controlador.'],
+      '7': [PM + ' → <b>Impresoras</b> → clic derecho en la impresora → <b>Abrir cola de impresión…</b>', 'Comprueba el documento y el <b>Propietario</b>.'],
+      '8': ['Copia la carpeta del driver descomprimida (la que tiene el <code>.inf</code>).', 'Escribe <code>\\\\SERVIDOR\\print$</code> en la barra del explorador y pégala dentro.'],
+      '9': ['<b>Configuración</b> → <b>Dispositivos</b> → <b>Impresoras y escáneres</b> → <b>Agregar una impresora o un escáner</b>.', '<b>La impresora que quiero no está en la lista</b> → búscala en el directorio o escribe <code>\\\\SERVIDOR\\Impresora</code>.', 'Abre el Bloc de notas, escribe algo → <b>Archivo</b> → <b>Imprimir</b> → elige la impresora.'],
+      '10': [PM + ' → <b>Impresoras</b> → clic derecho en la impresora → <b>Mostrar en el directorio</b>.', 'Si ya pone <b>Quitar del directorio</b>, es que está publicada.'],
+    },
+    'cmds-t11b': {
+      '1': ['Inicio → <code>regedit</code> → ve a <code>HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Control\\Print</code>.', 'Clic derecho en el hueco → <b>Nuevo</b> → <b>Valor de DWORD (32 bits)</b>.', 'Nombre <code>RpcAuthnLevelPrivacyEnabled</code> → doble clic → valor <b>0</b> → <b>Aceptar</b>.'],
+      '2': ['En la misma clave de <code>regedit</code>, comprueba que <code>RpcAuthnLevelPrivacyEnabled</code> sale con el dato <b>0x00000000 (0)</b>.'],
+      '3': ['Inicio → <code>services.msc</code> → clic derecho en <b>Cola de impresión</b> → <b>Reiniciar</b>.'],
+      '4': ['<b>Configuración</b> → <b>Dispositivos</b> → <b>Impresoras y escáneres</b> → <b>Agregar una impresora o un escáner</b>.', '<b>La impresora que quiero no está en la lista</b> → escribe <code>\\\\SERVIDOR\\Impresora</code> → <b>Siguiente</b>.'],
+      '5': ['En <code>regedit</code>, clic derecho en <code>RpcAuthnLevelPrivacyEnabled</code> → <b>Eliminar</b> → <b>Sí</b>.', '<code>services.msc</code> → <b>Cola de impresión</b> → <b>Reiniciar</b>.']
+    },
+    'cmds-ubuntu': {
+      'U1': 'Los apuntes y la práctica lo hacen por terminal. Son paquetes de sistema, no aplicaciones, así que no cuentes con encontrarlos en el Centro de aplicaciones.',
+      'U2': ['<b>Archivos</b> (Files) → <b>Otras ubicaciones</b> (Other Locations).', 'Abajo escribe <code>smb://IP_SERVIDOR</code> → <b>Conectar</b> (Connect) y pon usuario y contraseña.'],
+      'U3': ['<b>Archivos</b> → <b>Otras ubicaciones</b>, o pulsa <b>Ctrl+L</b>.', 'Escribe <code>smb://IP_SERVIDOR/Recurso</code> → <b>Conectar</b>.', '<b>Usuario registrado</b> (Registered User) → usuario, dominio y contraseña → <b>Conectar</b>.'],
+      'U4': ['<b>Archivos</b> → <b>Ctrl+L</b> → <code>smb://IP_SERVIDOR/Recurso</code> → <b>Conectar</b>.', 'Queda en la barra lateral hasta que la expulses. No es lo mismo que montarla en <code>/mnt/Info</code>: si el enunciado pide esa ruta, hazlo por terminal.'],
+      'U5': 'El archivo está en <code>/etc</code> y se crea con <code>sudo</code>. No hay ventana para esto.',
+      'U6': 'Montar al arrancar se configura en <code>/etc/fstab</code>. Por gráfico solo puedes abrir la carpeta con <code>smb://</code>, pero no se monta sola al arrancar.',
+      'U7': 'Se configura editando <code>pam_mount.conf.xml</code>. No hay ventana para esto.',
+      'U8': 'La pantalla de usuarios de Ubuntu no enseña los grupos. Si en <b>Configuración → Impresoras</b> puedes añadir una impresora, tienes permiso para administrarlas.',
+      'U9': ['<b>Configuración</b> (Settings) → <b>Impresoras</b> (Printers): ahí salen todas.', 'Menú <b>⋮</b> de la impresora → <b>Opciones de impresión</b> (Printing Options) → <b>Página de prueba</b> (Test Page).', 'Si el trabajo se queda esperando → <b>Authenticate</b> y pon las credenciales.'],
+      'U10': ['<b>Configuración</b> → <b>Impresoras</b> → <b>Añadir impresora</b> (Add Printer…).', 'Abajo escribe <code>//IP_SERVIDOR</code> → <b>Desbloquear</b> (Unlock) → usuario y contraseña del dominio.', 'Elige <b>Departament-1</b> → <b>Añadir</b> (Add) → driver <b>Generic</b> → <b>Generic PostScript Printer</b> → <b>Seleccionar</b> (Select).'],
+      'U11': ['<b>Archivos</b> → <b>Ctrl+L</b> → <code>smb://IP_SERVIDOR/Recurso</code>.', 'En la ventana de contraseña, escribe el dominio (por ejemplo <b>ADDRM</b>) en el campo <b>Dominio</b> (Domain).'],
+      'U12': 'Elegir la carpeta de montaje y las opciones solo se puede por terminal. Para una prueba rápida por ventanas, usa <code>smb://IP_SERVIDOR/Recurso</code> en <b>Archivos</b>.',
+      'U13': ['Reinicia Ubuntu desde el menú de apagado → <b>Reiniciar</b> (Restart…).', 'Abre <b>Archivos</b> → <b>Ctrl+L</b> → escribe <code>/mnt/Info</code> y comprueba que salen los archivos del servidor.']
+    },
+    'cmds-check': {
+      'Ver los grupos del usuario actual': ['En el servidor: <b>Herramientas</b> → <b>Usuarios y equipos de Active Directory</b>.', 'Clic derecho en el usuario → <b>Propiedades</b> → pestaña <b>Miembro de</b>.'],
+      'Comprobar red y resolución de nombres': ['<b>Configuración</b> → <b>Red e Internet</b> → <b>Cambiar opciones del adaptador</b> → doble clic en el adaptador → <b>Detalles…</b>: ahí están la IP y el DNS.', 'En el explorador abre <code>\\\\IP</code> y después <code>\\\\SERVIDOR</code>. Si solo va con la IP, falla el DNS.'],
+      'Ver sesiones y archivos abiertos': ['<b>Administración de equipos</b> → <b>Carpetas compartidas</b> → <b>Sesiones</b> y <b>Archivos abiertos</b>.'],
+      'Ver las GPO del dominio': ['<b>Herramientas</b> → <b>Administración de directivas de grupo</b> → tu dominio → <b>Objetos de directiva de grupo</b>.', 'Pestaña <b>Detalles</b> de cada GPO: estado y fecha de modificación.'],
+      'Ver cuotas y filtros aplicados': [FSRM + '.', '<b>Administración de cuotas</b> → <b>Cuotas</b>, y <b>Administración del filtrado de archivos</b> → <b>Filtros de archivos</b>.'],
+      'Ver impresoras y trabajos': [PM + ' → <b>Impresoras</b>: lista y número de trabajos.', 'Clic derecho → <b>Abrir cola de impresión…</b> para ver los documentos.'],
+      'Ver los permisos finales de una carpeta': [ADV, 'Comprueba el <b>Propietario</b>, la herencia y cada entrada. Esta es la ventana que hay que capturar.']
+    }
+  };
+
+  // Vías gráficas que no salen ni en los PPT ni en las prácticas
+  const GUI_EXTRA = {'cmds-t0':['2','5'], 'cmds-t31':['13'], 'cmds-t32':['8','12','13'], 'cmds-t34':['2'],
+    'cmds-ubuntu':['U11'], 'cmds-check':['Ver los grupos del usuario actual','Comprobar red y resolución de nombres','Ver sesiones y archivos abiertos']};
+
+  function guiHtml(cid, title){
+    const m = title.match(/^(U?\d+b?)\. /);
+    const k = m ? m[1] : title;
+    const g = (GUI[cid] || {})[k];
+    const ex = (GUI_EXTRA[cid] || []).includes(k) ? ' <span class="src-badge" style="margin:0 0 0 6px">Extra · no sale en los apuntes</span>' : '';
+    if(!g) return '';
+    if(typeof g === 'string') return `<div class="gui-box no"><b>🖱️ Por gráfico: solo por terminal</b><p>${g}</p></div>`;
+    return `<div class="gui-box"><b>🖱️ Por gráfico</b>${ex}<ol>${g.map(s => `<li>${s}</li>`).join('')}</ol></div>`;
+  }
+
+
   // ===== COMPONENTE COMMANDBUILDER =====
   function createBuilder(container, cfg){
     const localVals = {};
@@ -1819,7 +1975,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     const card = document.createElement('div');
     card.className = 'cmd-card';
 
-    const whereLabel = cfg.where === 'dc' ? '🖥️ Servidor Windows' : cfg.where === 'ubuntu' ? '🐧 Cliente Ubuntu' : '🖥️/🐧 Servidor o cliente';
+    const whereLabel = cfg.where === 'dc' ? '🖥️ Servidor Windows' : cfg.where === 'ubuntu' ? '🐧 Cliente Ubuntu' : cfg.where === 'client' ? '💻 Cliente Windows' : '🖥️/🐧 Servidor o cliente';
     const shellTxt = {ps:'PowerShell', cmd:'CMD', mix:'PowerShell + CMD', unc:'Ruta UNC', gui:'GUI', run:'Win+R / CMD / PS', bash:'Terminal Ubuntu'};
     const shellKey = cfg.shell || 'ps';
     const shellText = shellTxt[shellKey] || cfg.shell;
@@ -1838,6 +1994,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       <div class="cmd-inputs"></div>
       ${cfg.parts ? `<div class="parts">${cfg.parts.map(p => `<div class="part"><code>${esc(p[0])}</code>${esc(p[1])}</div>`).join('')}</div>` : ''}
       ${cfg.warn ? `<div class="cmd-warn">⚠️ <b>Ojo:</b> ${cfg.warn}</div>` : ''}
+      ${guiHtml(container.id, cfg.title)}
     `;
 
     const termEl = card.querySelector('.term');
@@ -1887,8 +2044,25 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       return localVals[f.key] || '';
     }
 
+    // Valores que se calculan a partir de otro campo: NetBIOS, DN del dominio y nombre para URL
+    function derived(k, forHtml){
+      const rule = {
+        nb:  ['domain', 'DOMINIO', v => v.split('.')[0].toUpperCase()],
+        dn:  ['domain', 'dc=dominio,dc=local', v => v.split('.').map(x => 'dc=' + x).join(',')],
+        url: ['share', 'Recurso', v => encodeURIComponent(v)]
+      }[k];
+      if(!rule) return null;
+      const f = cfg.fields.find(x => x.key === rule[0]);
+      const v = f ? getVal(f) : '';
+      const txt = v ? rule[2](v) : rule[1];
+      if(forHtml) return v ? `<span class="tok-filled">${esc(txt)}</span>` : `<span class="tok-empty">[${esc(txt)}]</span>`;
+      return v ? txt : `<${txt}>`;
+    }
+
     function buildText(forHtml){
-      return cfg.template.replace(/\{(\w+)\}/g, (_, k) => {
+      return (forHtml ? esc(cfg.template) : cfg.template).replace(/\{(\w+)\}/g, (_, k) => {
+        const der = derived(k, forHtml);
+        if(der !== null) return der;
         const f = cfg.fields.find(x => x.key === k);
         if(!f) return '';
         const v = getVal(f);
@@ -2034,8 +2208,8 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     'El permiso de recurso es el correcto (lectura, cambio o control total).',
     'El permiso NTFS limita lo que el recurso deja pasar.',
     'Si es oculto, acaba en <code>$</code> y se abre escribiendo la ruta.',
-    'Las unidades de la GPO usan acción <b>Actualizar</b> y <b>Reconectar</b>.',
-    'El <b>Destino</b> de cada unidad es el correcto (todos o un grupo).',
+    'Las unidades de la GPO tienen acción <b>Actualizar</b>, ruta, etiqueta y letra.',
+    'Los <b>destinatarios</b> de cada unidad son los correctos (todos o un grupo).',
     'En el cliente, <code>gpupdate /force</code> y las unidades aparecen.',
     'Sé qué son NETLOGON, SYSVOL, ADMIN$, IPC$ y print$ y no las toco.'
   ]);
@@ -2043,7 +2217,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
   createChecklist('chk-t33', [
     'El rol <b>File Server Resource Manager</b> está instalado.',
     'La cuota sale de una <b>plantilla</b>, no creada a mano.',
-    'La plantilla tiene límite y umbral de aviso con <b>Generar evento</b>.',
+    'La plantilla tiene límite y umbral de aviso con <b>Registro de eventos</b>.',
     'El filtro usa un <b>grupo de archivos</b> con las extensiones prohibidas.',
     'La plantilla de filtro está en modo <b>activo</b> si debe bloquear.',
     'He probado pasando el umbral y guardando un archivo prohibido.',
@@ -2059,8 +2233,8 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     'Los permisos están por grupos: imprimir, administrar documentos o administrar impresora.',
     'Si se despliega por GPO, los drivers están en <code>print$</code>.',
     'He impreso una prueba y el trabajo ha llegado a la cola del servidor.',
-    'Si hace falta, la GPO de Point and Print limita quién puede instalar controladores.',
-    'Si el cliente da 0x0000011, sé que se arregla en el servidor (RpcAuthnLevelPrivacyEnabled + Spooler).'
+    'La GPO limita a <b>sysadmins</b> la directiva <b>Cargar y descargar controladores de dispositivo</b>.',
+    'Si el cliente da 0x0000011b, sé que se arregla en el servidor (RpcAuthnLevelPrivacyEnabled + Spooler).'
   ]);
 
   createChecklist('chk-ubuntu', [
@@ -2077,7 +2251,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     'Los nombres, las IP y los grupos son los míos (no queda ningún valor de ejemplo).',
     'Las capturas de permisos son de la ventana <b>Avanzado</b>.',
     'Se lee el nombre del recurso en cada captura de compartición.',
-    'La cuenta oculta no sale al listar pero se abre escribiendo la ruta.',
+    'El recurso oculto no sale al abrir \\\\SERVIDOR, pero se abre escribiendo la ruta.',
     'La cuota y el filtro tienen su evento con ID apuntado.',
     'El trabajo de impresión llega a la cola del servidor.',
     'La carpeta de Ubuntu se monta sola al reiniciar.'
@@ -2124,9 +2298,9 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     },
     {
       title: '6. Crear la estructura de carpetas', where:'dc', shell:'ps',
-      desc:'Crea de golpe la raíz y una carpeta por área. Cambia los nombres por los tuyos.',
-      template:'$root = Split-Path "{base}"\nNew-Item -ItemType Directory -Force -Path "{base}","{base}\\AreaA","{base}\\AreaB","$root\\Publica","$root\\Privada"',
-      fields:[{key:'base', label:'Ruta base', global:'base', example:'G:\\\\Shares'}],
+      desc:'Crea de golpe las carpetas de la práctica 3.1. Si en el examen tienen otro nombre, cámbialo.',
+      template:'$root = Split-Path "{base}"\nNew-Item -ItemType Directory -Force -Path "{base}","{base}\\Management","{base}\\Professorat"\nNew-Item -ItemType Directory -Force -Path (Join-Path $root "Public"),(Join-Path $root "sysadmins")',
+      fields:[{key:'base', label:'Ruta base', global:'base', example:'G:\\Shares'}],
       parts:[['-Force','No falla si ya existe'],['G:\\Public','Va en la raíz de G:'],['G:\\sysadmins','También en la raíz']]
     },
     {
@@ -2144,21 +2318,21 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       title: '1. Ver la ACL completa de una carpeta', where:'dc', shell:'ps',
       desc:'Muestra el propietario y todas las entradas de permiso con su origen. Es la versión en texto de la ventana <b>Avanzado</b>.',
       template:'Get-Acl "{path}" | Format-List Owner, AccessToString',
-      fields:[{key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\\\Shares'}],
+      fields:[{key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\Shares'}],
       parts:[['Get-Acl','Lee la lista de control de acceso'],['Owner','Propietario actual'],['AccessToString','Una entrada por línea']]
     },
     {
       title: '2. Ver los permisos en formato corto', where:'dc', shell:'cmd',
       desc:'Resume los permisos con las letras de <code>icacls</code>. Es el comando que se usa en clase para comprobar.',
       template:'icacls "{path}"',
-      fields:[{key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\\\Shares'}],
+      fields:[{key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\Shares'}],
       parts:[['(OI)','Archivos'],['(CI)','Carpetas'],['(IO)','Solo se hereda']]
     },
     {
       title: '3. Ver los permisos de toda la carpeta (recursivo)', where:'dc', shell:'cmd',
       desc:'Aplica la consulta a todas las subcarpetas. Sirve para comprobar que la herencia ha llegado a todos los niveles.',
       template:'icacls "{path}" /T',
-      fields:[{key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\\\Shares'}],
+      fields:[{key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\Shares'}],
       parts:[['/T','Incluye subcarpetas y archivos']],
       warn:'La salida puede ser larga. Mejor lánzalo sobre una sola carpeta de la práctica.'
     },
@@ -2166,7 +2340,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       title: '4. Quitar la herencia borrando lo heredado', where:'dc', shell:'cmd',
       desc:'Deja la carpeta solo con los permisos propios. Es lo que pide la tabla cuando dice <b>herencia deshabilitada</b>.',
       template:'icacls "{path}" /inheritance:r',
-      fields:[{key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\\\Shares'}],
+      fields:[{key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\Shares'}],
       parts:[[':r','Elimina las entradas heredadas'],[':d','Las convierte en propias (las conserva)']],
       warn:'Desaparecen también los permisos de Administradores. Después vuelve a añadirlos.'
     },
@@ -2174,15 +2348,15 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       title: '5. Quitar la herencia conservando lo heredado', where:'dc', shell:'cmd',
       desc:'Convierte las entradas heredadas en propias. La carpeta deja de depender de la madre pero no pierde nada.',
       template:'icacls "{path}" /inheritance:d',
-      fields:[{key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\\\Shares'}],
+      fields:[{key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\Shares'}],
       parts:[[':d','Convierte lo heredado en explícito']]
     },
     {
       title: '6. Dar control total a un grupo', where:'dc', shell:'cmd',
       desc:'Da control total a la carpeta, a las subcarpetas y a los archivos que haya dentro.',
-      template:'icacls "{path}" /grant "{domain}\\{admin}:(OI)(CI)F"',
+      template:'icacls "{path}" /grant "{nb}\\{admin}:(OI)(CI)F"',
       fields:[
-        {key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\\\Shares'},
+        {key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\Shares'},
         {key:'domain', label:'Dominio', global:'domain', example:'addrm.local'},
         {key:'admin', label:'Grupo de administración', global:'admin', example:'sysadmins'}
       ],
@@ -2190,10 +2364,10 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     },
     {
       title: '7. Lectura y ejecución solo en esta carpeta', where:'dc', shell:'cmd',
-      desc:'Permite ver y abrir, pero no se hereda a las subcarpetas. Sirve para la fila <b>esta carpeta solamente</b>.',
+      desc:'Permite ver y abrir, pero no se hereda a las subcarpetas. Sirve para la fila <b>Solo esta carpeta</b>.',
       template:'icacls "{path}" /grant "{users}:RX"',
       fields:[
-        {key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\\\Shares'},
+        {key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\Shares'},
         {key:'users', label:'Grupo de usuarios', global:'users', example:'Usuarios del dominio'}
       ],
       parts:[['RX','Lectura y ejecución'],['Sin (OI)(CI)','Solo esta carpeta']],
@@ -2202,9 +2376,9 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     {
       title: '8. Cambiar el propietario', where:'dc', shell:'cmd',
       desc:'Deja la carpeta a nombre del grupo de administración. Es el paso que más se olvida en la práctica.',
-      template:'icacls "{path}" /setowner "{domain}\\{admin}"',
+      template:'icacls "{path}" /setowner "{nb}\\{admin}"',
       fields:[
-        {key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\\\Shares'},
+        {key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\Shares'},
         {key:'domain', label:'Dominio', global:'domain', example:'addrm.local'},
         {key:'admin', label:'Grupo de administración', global:'admin', example:'sysadmins'}
       ],
@@ -2213,13 +2387,13 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     {
       title: '9. Permiso especial: crear archivos pero no modificarlos', where:'dc', shell:'cmd',
       desc:'El permiso avanzado <b>Create files / Write data</b> deja crear, pero no editar. Se combina con CREATOR OWNER para el caso de los profesores.',
-      template:'icacls "{path}\\{folder}" /grant "{group}:(WD,AD)"',
+      template:'icacls "{path}\\{folder}" /grant "{group}:(WD)"',
       fields:[
         {key:'path', label:'Ruta base', global:'base', example:'G:\\Shares'},
         {key:'folder', label:'Carpeta', example:'Professorat'},
         {key:'group', label:'Grupo que crea', example:'professorat'}
       ],
-      parts:[['WD','Crear archivos / escribir datos'],['AD','Crear carpetas / anexar datos'],['Sin (OI)(CI)','Solo esta carpeta, no lo de dentro']],
+      parts:[['WD','Crear archivos / escribir datos'],['Sin (OI)(CI)','Solo esta carpeta, no lo de dentro']],
       warn:'Es un permiso <b>avanzado</b>: en la ventana gráfica está dentro de <b>Mostrar permisos avanzados</b>.'
     },
     {
@@ -2236,16 +2410,16 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       title: '11. Recuperar la propiedad si no puedes entrar', where:'dc', shell:'cmd',
       desc:'Toma la propiedad de la carpeta y de todo su contenido. Solo se usa si te has quedado sin acceso.',
       template:'takeown /f "{path}" /r /d S',
-      fields:[{key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\\\Shares'}],
+      fields:[{key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\Shares'}],
       parts:[['/r','Recorre subcarpetas y archivos'],['/d S','Responde Sí a las confirmaciones']],
       warn:'Después vuelve a asignar el propietario correcto con <code>icacls /setowner</code>.'
     },
     {
       title: '12. Quitar un permiso que sobra', where:'dc', shell:'cmd',
       desc:'Elimina una entrada concreta sin tocar las demás. Se usa cuando te has equivocado de grupo.',
-      template:'icacls "{path}" /remove:g "{domain}\\{group}"',
+      template:'icacls "{path}" /remove:g "{nb}\\{group}"',
       fields:[
-        {key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\\\Shares'},
+        {key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\Shares'},
         {key:'domain', label:'Dominio', global:'domain', example:'addrm.local'},
         {key:'group', label:'Grupo a quitar', example:'direccio'}
       ],
@@ -2253,13 +2427,13 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     },
     {
       title: '13. Denegar un permiso', where:'dc', shell:'cmd',
-      desc:'El <b>Deny</b> manda sobre cualquier Allow y se usa muy poco. Solo si el enunciado lo pide expresamente.',
+      desc:'Crea una entrada de tipo <b>Denegar</b> (Deny). Se usa muy poco: solo si el enunciado lo pide expresamente.',
       template:'icacls "{path}" /deny "{users}:(W)"',
       fields:[
-        {key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\\\Shares'},
-        {key:'users', label:'Grupo', global:'users', example:'Usuarios del dominio'}
+        {key:'path', label:'Ruta de la carpeta', global:'base', example:'G:\\Shares'},
+        {key:'users', label:'Grupo', example:'professorat'}
       ],
-      warn:'Una denegación se hereda y es difícil de detectar. Casi siempre es mejor no dar el permiso.'
+      warn:'Una denegación es difícil de detectar después. Casi siempre es mejor no dar el permiso.'
     }
   ].forEach(c => createBuilder(c31, c));
 
@@ -2269,12 +2443,12 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     {
       title: '1. Compartir una carpeta con un grupo', where:'dc', shell:'ps',
       desc:'Crea el recurso y da control total al grupo. Antes, la carpeta del disco tiene que tener sus permisos NTFS.',
-      template:'New-SmbShare -Name "{share}" -Path "{base}\\{folder}" -FullAccess "{domain}\\{group}"',
+      template:'New-SmbShare -Name "{share}" -Path "{base}\\{folder}" -FullAccess "{nb}\\{group}"',
       fields:[
         {key:'share', label:'Nombre del recurso', example:'Direccio'},
         {key:'folder', label:'Carpeta del disco', example:'Management'},
         {key:'group', label:'Grupo con control total', example:'direccio'},
-        {key:'base', label:'Ruta base', global:'base', example:'G:\\\\Shares'},
+        {key:'base', label:'Ruta base', global:'base', example:'G:\\Shares'},
         {key:'domain', label:'Dominio', global:'domain', example:'addrm.local'}
       ],
       parts:[['-Name','Nombre que se ve en la red'],['-Path','Carpeta local'],['-FullAccess','Control total']]
@@ -2282,33 +2456,33 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     {
       title: '2. Compartir una carpeta para todos', where:'dc', shell:'ps',
       desc:'Comparte la carpeta con control total. Será el NTFS quien limite qué puede hacer cada uno.',
-      template:'New-SmbShare -Name "{share}" -Path "{base}\\{folder}" -FullAccess "Everyone"',
+      template:'New-SmbShare -Name "{share}" -Path "{base}\\{folder}" -FullAccess "Todos"',
       fields:[
         {key:'share', label:'Nombre del recurso', example:'Profes'},
         {key:'folder', label:'Carpeta del disco', example:'Professorat'},
-        {key:'base', label:'Ruta base', global:'base', example:'G:\\\\Shares'}
+        {key:'base', label:'Ruta base', global:'base', example:'G:\\Shares'}
       ],
-      warn:'<b>Everyone</b> incluye a todos. El límite real lo pone el permiso NTFS.'
+      warn:'En un servidor en castellano el grupo se llama <b>Todos</b>. Si está en inglés, escribe <b>Everyone</b>: con el nombre del otro idioma el comando da error.'
     },
     {
       title: '3. Compartir en solo lectura', where:'dc', shell:'ps',
       desc:'Todos leen, nadie escribe. El caso típico de una carpeta de documentación.',
-      template:'New-SmbShare -Name "{share}" -Path "{base}\\{folder}" -ReadAccess "Everyone"',
+      template:'New-SmbShare -Name "{share}" -Path "{path}" -ReadAccess "Todos"',
       fields:[
         {key:'share', label:'Nombre del recurso', example:'Info'},
-        {key:'folder', label:'Carpeta del disco', example:'Public'},
-        {key:'base', label:'Ruta base', global:'base', example:'G:\\\\Shares'}
+        {key:'path', label:'Ruta completa de la carpeta', example:'G:\\Public'}
       ],
-      parts:[['-ReadAccess','Solo lectura'],['-ChangeAccess','Permite modificar'],['-FullAccess','Control total']]
+      parts:[['-ReadAccess','Solo lectura'],['-ChangeAccess','Permite modificar'],['-FullAccess','Control total']],
+      warn:'<b>Public</b> está en la raíz de G:, no dentro de Shares. En un servidor en inglés, <b>Everyone</b> en vez de <b>Todos</b>.'
     },
     {
       title: '3b. Compartir con los tres permisos a la vez (como en el PPT)', where:'dc', shell:'ps',
       desc:'Es la forma completa de la diapo 8 del PPT 3.2: un grupo con control total, otro con cambio y otro con lectura. Cada parámetro acepta varios grupos separados por comas.',
-      template:'New-SmbShare -Name "{share}" -Path "{base}\\{folder}" `\n  -FullAccess "{domain}\\{admin}" `\n  -ChangeAccess "{domain}\\{group}" `\n  -ReadAccess "{domain}\\{group2}"',
+      template:'New-SmbShare -Name "{share}" -Path "{base}\\{folder}" `\n  -FullAccess "{nb}\\{admin}" `\n  -ChangeAccess "{nb}\\{group}" `\n  -ReadAccess "{nb}\\{group2}"',
       fields:[
         {key:'share', label:'Nombre del recurso', example:'Direccio'},
         {key:'folder', label:'Carpeta del disco', example:'Management'},
-        {key:'base', label:'Ruta base', global:'base', example:'G:\\\\Shares'},
+        {key:'base', label:'Ruta base', global:'base', example:'G:\\Shares'},
         {key:'domain', label:'Dominio', global:'domain', example:'addrm.local'},
         {key:'admin', label:'Grupo con control total', global:'admin', example:'sysadmins'},
         {key:'group', label:'Grupo con cambio', example:'direccio'},
@@ -2320,15 +2494,14 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     {
       title: '4. Crear un recurso oculto', where:'dc', shell:'ps',
       desc:'El <code>$</code> final oculta el recurso del listado, pero se puede abrir escribiendo la ruta completa.',
-      template:'New-SmbShare -Name "{share}$" -Path "{base}\\{folder}" -FullAccess "{domain}\\{admin}"',
+      template:'New-SmbShare -Name "{share}$" -Path "{path}" -FullAccess "{nb}\\{admin}"',
       fields:[
         {key:'share', label:'Nombre sin el $', example:'IT'},
-        {key:'folder', label:'Carpeta del disco', example:'sysadmins'},
-        {key:'base', label:'Ruta base', global:'base', example:'G:\\\\Shares'},
+        {key:'path', label:'Ruta completa de la carpeta', example:'G:\\sysadmins'},
         {key:'domain', label:'Dominio', global:'domain', example:'addrm.local'},
         {key:'admin', label:'Grupo de administración', global:'admin', example:'sysadmins'}
       ],
-      warn:'El <code>$</code> va dentro de las comillas: <code>"Recurso$"</code>. Fuera, PowerShell lo lee como variable.'
+      warn:'El <code>$</code> va dentro de las comillas: <code>"IT$"</code>. La carpeta <b>sysadmins</b> está en la raíz de G:, no dentro de Shares.'
     },
     {
       title: '5. Ver todos los recursos compartidos', where:'dc', shell:'ps',
@@ -2347,10 +2520,10 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     {
       title: '7. Cambiar o quitar un permiso de compartir', where:'dc', shell:'ps',
       desc:'Añade o revoca un permiso sin borrar el recurso. Útil cuando te has equivocado de grupo.',
-      template:'Grant-SmbShareAccess -Name "{share}" -AccountName "{account}" -AccessRight Read -Force\nRevoke-SmbShareAccess -Name "{share}" -AccountName "{account}" -Force',
+      template:'# Para dar el permiso:\nGrant-SmbShareAccess -Name "{share}" -AccountName "{account}" -AccessRight Read -Force\n\n# Para quitarlo (no ejecutes las dos seguidas):\nRevoke-SmbShareAccess -Name "{share}" -AccountName "{account}" -Force',
       fields:[
         {key:'share', label:'Recurso', example:'Info'},
-        {key:'account', label:'Cuenta o grupo', example:'Everyone'}
+        {key:'account', label:'Cuenta o grupo', example:'Todos'}
       ],
       parts:[['-AccessRight','Read, Change o Full'],['-Force','No pide confirmación']]
     },
@@ -2384,9 +2557,9 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     {
       title: '11. Crear y vincular la GPO', where:'dc', shell:'ps',
       desc:'Crea la GPO en el dominio y la deja vinculada. Las unidades se añaden después en <b>Preferencias → Asignaciones de unidades</b>.',
-      template:'New-GPO -Name "GPO_Unitats_Xarxa" -Comment "Unitats M, N i O"\nNew-GPLink -Name "GPO_Unitats_Xarxa" -Target "{domain}"',
+      template:'New-GPO -Name "GPO_Unitats_Xarxa" -Comment "Unitats M, N i O"\nNew-GPLink -Name "GPO_Unitats_Xarxa" -Target "{dn}"',
       fields:[{key:'domain', label:'Dominio', global:'domain', example:'addrm.local'}],
-      parts:[['New-GPO','Crea la directiva'],['New-GPLink','La vincula al dominio']],
+      parts:[['New-GPO','Crea la directiva'],['New-GPLink','La vincula al dominio'],['-Target','El dominio en formato dc=…,dc=…']],
       warn:'Requiere el módulo <b>GroupPolicy</b>. Las asignaciones de unidades se configuran en la parte gráfica (GPP).'
     },
     {
@@ -2436,17 +2609,16 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       template:'New-FsrmQuota -Path "{base}\\{folder}" -Template "Quota_100MB"',
       fields:[
         {key:'folder', label:'Carpeta donde se aplica', example:'Professorat'},
-        {key:'base', label:'Ruta base', global:'base', example:'G:\\\\Shares'}
+        {key:'base', label:'Ruta base', global:'base', example:'G:\\Shares'}
       ],
       parts:[['-Path','Carpeta local donde se aplica'],['-Template','Plantilla que se deriva']]
     },
     {
       title: '3b. Aplicar la plantilla automáticamente a las subcarpetas', where:'dc', shell:'ps',
       desc:'Es la opción <b>Aplicar plantilla automáticamente y crear cuotas en subcarpetas nuevas y existentes</b> del PPT (diapo 19): cada subcarpeta, también las que se creen después, tiene su propia cuota.',
-      template:'New-FsrmAutoQuota -Path "{base}\\{folder}" -Template "Quota_100MB"\nGet-FsrmAutoQuota | Format-Table Path, Template',
+      template:'New-FsrmAutoQuota -Path "{path}" -Template "Quota_100MB"\nGet-FsrmAutoQuota | Format-Table Path, Template',
       fields:[
-        {key:'folder', label:'Carpeta madre', example:'Personals'},
-        {key:'base', label:'Ruta base', global:'base', example:'G:\\\\Shares'}
+        {key:'path', label:'Ruta de la carpeta madre', example:'C:\\Personals'}
       ],
       parts:[['New-FsrmAutoQuota','Cuota automática para cada subcarpeta'],['New-FsrmQuota','Solo la carpeta indicada']]
     },
@@ -2455,7 +2627,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       desc:'Comprueba la ruta, el tamaño, el uso y el estado de cada cuota.',
       template:'Get-FsrmQuota | Format-Table Path, Size, Usage, SoftLimit',
       fields:[],
-      parts:[['Usage','Espacio usado'],['SoftLimit','True si es flexible']]
+      parts:[['Usage','Espacio usado'],['SoftLimit','True si es cuota de advertencia']]
     },
     {
       title: '5. Crear el grupo de archivos Multimedia', where:'dc', shell:'ps',
@@ -2469,7 +2641,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       desc:'Plantilla que bloquea los archivos del grupo y deja evento en el registro.',
       template:'$avis = New-FsrmAction -Type Event -EventType Warning -Body "[Source Io Owner] ha intentat guardar [Source File Path]"\nNew-FsrmFileScreenTemplate -Name "Filtre_Multimedia" -IncludeGroup "Multimedia" -Active -Notification $avis',
       fields:[],
-      parts:[['-Active','Active screening: no deja guardar'],['sin -Active','Passive screening: deja guardar y solo avisa'],['-Notification','Aviso al registro de eventos']]
+      parts:[['-Active','Active screening: no deja guardar'],['-Active:$false','Passive screening: deja guardar y solo avisa'],['-Notification','Aviso al registro de eventos']]
     },
     {
       title: '7. Aplicar el filtro a una carpeta', where:'dc', shell:'ps',
@@ -2477,7 +2649,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       template:'New-FsrmFileScreen -Path "{base}\\{folder}" -Template "Filtre_Multimedia"',
       fields:[
         {key:'folder', label:'Carpeta donde se aplica', example:'Professorat'},
-        {key:'base', label:'Ruta base', global:'base', example:'G:\\\\Shares'}
+        {key:'base', label:'Ruta base', global:'base', example:'G:\\Shares'}
       ]
     },
     {
@@ -2492,16 +2664,16 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       template:'fsutil file createnew "{base}\\{folder}\\prova.bin" 89128960',
       fields:[
         {key:'folder', label:'Carpeta de la cuota', example:'Professorat'},
-        {key:'base', label:'Ruta base', global:'base', example:'G:\\\\Shares'}
+        {key:'base', label:'Ruta base', global:'base', example:'G:\\Shares'}
       ],
       parts:[['89128960','Tamaño en bytes (85 MB)']]
     },
     {
       title: '10. Ver los eventos de cuota y filtro', where:'dc', shell:'ps',
       desc:'Filtra el registro de aplicaciones por el origen <b>SRMSVC</b> y muestra la hora, el ID y el mensaje.',
-      template:'Get-WinEvent -LogName Application -MaxEvents 100 | Where-Object { $_.ProviderName -eq "SRMSVC" } | Select-Object TimeCreated, Id, Message',
+      template:'Get-WinEvent -LogName Application -MaxEvents 1000 | Where-Object { $_.ProviderName -eq "SRMSVC" } | Select-Object TimeCreated, Id, Message',
       fields:[],
-      warn:'El ID cambia según la versión de Windows. Apunta el que salga en tu servidor.'
+      warn:'En la práctica 3.2 el aviso de cuota salió con el ID <b>12325</b>. Apunta siempre los que salgan en tu servidor.'
     }
   ].forEach(c => createBuilder(c33, c));
 
@@ -2530,10 +2702,14 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     },
     {
       title: '4. Instalar el controlador del fabricante', where:'dc', shell:'ps',
-      desc:'Registra el driver que viene en el <code>.inf</code>. Si falla, mira primero el nombre exacto con el comando anterior.',
-      template:'Add-PrinterDriver -Name "{driver}"',
-      fields:[{key:'driver', label:'Nombre del controlador', example:'Canon Generic Plus PCL6'}],
-      warn:'Si el controlador no aparece, hay que instalarlo antes con <b>Utilizar disco…</b> desde la consola gráfica.'
+      desc:'Carga el driver del <code>.inf</code> y lo registra. Después puedes comprobarlo con el comando anterior.',
+      template:'pnputil /add-driver "{inf}" /install\nAdd-PrinterDriver -Name "{driver}"',
+      fields:[
+        {key:'inf', label:'Ruta del archivo .inf', example:'C:\\Drivers\\Driver\\CNP60MA64.INF'},
+        {key:'driver', label:'Nombre del controlador', example:'Canon Generic Plus PCL6'}
+      ],
+      parts:[['pnputil','Mete el .inf en el almacén de controladores de Windows'],['Add-PrinterDriver','Lo registra en el servidor de impresión']],
+      warn:'El nombre tiene que ser exactamente el del modelo que trae el <code>.inf</code>.'
     },
     {
       title: '5. Crear y compartir la impresora', where:'dc', shell:'ps',
@@ -2563,8 +2739,11 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     {
       title: '8. Copiar los drivers al recurso print$', where:'both', shell:'mix',
       desc:'Deja la carpeta del fabricante en el recurso de controladores. Los clientes los cogen de ahí.',
-      template:'net use \\\\{server}\\print$\nCopy-Item "C:\\Drivers\\*" "\\\\{server}\\print$" -Recurse -Force',
-      fields:[{key:'server', label:'Servidor', global:'server', example:'SRV-AD'}],
+      template:'net use \\\\{server}\\print$\nCopy-Item "{drv}" "\\\\{server}\\print$" -Recurse -Force',
+      fields:[
+        {key:'server', label:'Servidor', global:'server', example:'SRV-AD'},
+        {key:'drv', label:'Carpeta del driver', example:'C:\\Drivers\\Driver'}
+      ],
       warn:'Hace falta una cuenta con permisos de administrador del servidor.'
     },
     {
@@ -2575,7 +2754,8 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
         {key:'server', label:'Servidor', global:'server', example:'SRV-AD'},
         {key:'printer', label:'Impresora', global:'printer', example:'Departament 1'}
       ],
-      parts:[['/in','Instala la impresora del servidor'],['notepad /p','Envía un documento a la impresora predeterminada']]
+      parts:[['/in','Instala la impresora del servidor'],['notepad /p','Envía un documento a la impresora predeterminada']],
+      warn:'<code>notepad /p</code> imprime en la <b>predeterminada</b>: antes marca la del servidor como predeterminada o imprime desde la ventana.'
     },
     {
       title: '10. Publicar la impresora en el directorio', where:'dc', shell:'ps',
@@ -2584,15 +2764,48 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       fields:[{key:'printer', label:'Impresora', global:'printer', example:'Departament 1'}],
       parts:[['-Published','La anuncia en el directorio'],['-Shared','Sigue compartida']]
     },
-    {
-      title: '11. Arreglar el error 0x0000011', where:'dc', shell:'ps',
-      desc:'Desactiva el cifrado RPC que impide conectar desde clientes antiguos y reinicia la cola de impresión.',
-      template:'Set-ItemProperty -Path "HKLM:\\System\\CurrentControlSet\\Control\\Print" -Name RpcAuthnLevelPrivacyEnabled -Value 0\nRestart-Service Spooler',
-      fields:[],
-      parts:[['RpcAuthnLevelPrivacyEnabled = 0','Permite la conexión del cliente'],['Restart-Service Spooler','Aplica el cambio']],
-      warn:'Es un ajuste de compatibilidad del aula. Después del reinicio del spooler, prueba de nuevo desde el cliente.'
-    }
   ].forEach(c => createBuilder(c34, c));
+
+  // ===== ERROR 0x0000011b =====
+  const c11b = document.getElementById('cmds-t11b');
+  [
+    {
+      title: '1. Cambiar el valor en el registro', where:'dc', shell:'cmd',
+      desc:'Crea el valor en el registro sin abrir regedit. Funciona igual en CMD y en PowerShell.',
+      template:'reg add "HKLM\\System\\CurrentControlSet\\Control\\Print" /v RpcAuthnLevelPrivacyEnabled /t REG_DWORD /d 0 /f',
+      fields:[],
+      parts:[['/v','Nombre del valor'],['/t REG_DWORD','Tipo de valor'],['/d 0','Dato: 0 deja de exigir el cifrado'],['/f','No pide confirmación']]
+    },
+    {
+      title: '2. Comprobar que se ha guardado', where:'dc', shell:'cmd',
+      desc:'Tiene que salir <code>RpcAuthnLevelPrivacyEnabled</code> con el valor <b>0x0</b>.',
+      template:'reg query "HKLM\\System\\CurrentControlSet\\Control\\Print" /v RpcAuthnLevelPrivacyEnabled',
+      fields:[]
+    },
+    {
+      title: '3. Reiniciar la cola de impresión', where:'dc', shell:'cmd',
+      desc:'El cambio no se aplica hasta que se reinicia el servicio.',
+      template:'net stop spooler\nnet start spooler',
+      fields:[],
+      parts:[['spooler','Nombre interno del servicio Cola de impresión'],['En PowerShell','También vale Restart-Service Spooler']]
+    },
+    {
+      title: '4. Volver a añadir la impresora en el cliente', where:'client', shell:'cmd',
+      desc:'Se ejecuta en el <b>cliente</b>, con la sesión del usuario que va a imprimir.',
+      template:'rundll32 printui.dll,PrintUIEntry /in /n "\\\\{server}\\{printer}"',
+      fields:[
+        {key:'server', label:'Servidor', global:'server', example:'SRV-AD'},
+        {key:'printer', label:'Impresora', global:'printer', example:'Departament 1'}
+      ],
+      parts:[['/in','Añade una impresora de red'],['/n','Ruta de la impresora']]
+    },
+    {
+      title: '5. Deshacer el cambio', where:'dc', shell:'cmd',
+      desc:'Borra el valor y el servidor vuelve a exigir la conexión cifrada.',
+      template:'reg delete "HKLM\\System\\CurrentControlSet\\Control\\Print" /v RpcAuthnLevelPrivacyEnabled /f\nnet stop spooler\nnet start spooler',
+      fields:[]
+    }
+  ].forEach(c => createBuilder(c11b, c));
 
   // ===== COMANDOS UBUNTU =====
   const cu = document.getElementById('cmds-ubuntu');
@@ -2600,13 +2813,13 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     {
       title: 'U1. Instalar el soporte SMB', where:'ubuntu', shell:'bash',
       desc:'Instala las dos herramientas necesarias: una para listar y entrar, otra para montar.',
-      template:'sudo apt update\nsudo apt install smbclient cifs-utils\n# per muntar en iniciar sessió, a més:\nsudo apt install libpam-mount',
+      template:'sudo apt update\nsudo apt install smbclient cifs-utils\n# para montar al iniciar sesión, además:\nsudo apt install libpam-mount',
       fields:[],
       parts:[['smbclient','Permite acceder a los recursos'],['cifs-utils','Permite montar recursos'],['libpam-mount','Montaje al iniciar sesión']]
     },
     {
       title: 'U2. Listar los recursos del servidor', where:'ubuntu', shell:'bash',
-      desc:'Pregunta al servidor qué carpetas e impresoras comparte. Los recursos con <code>$</code> no salen.',
+      desc:'Pregunta al servidor qué carpetas e impresoras comparte. Aquí <b>sí salen</b> los recursos con <code>$</code> (IT$, C$, ADMIN$…): solo están ocultos en el explorador de Windows.',
       template:'smbclient -L //{ip} -U {user}',
       fields:[
         {key:'ip', label:'IP del servidor', global:'ip', example:'192.168.1.10'},
@@ -2640,14 +2853,14 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     {
       title: 'U5. Crear el archivo de credenciales', where:'ubuntu', shell:'bash',
       desc:'Guarda usuario y contraseña en un archivo protegido para que el montaje no pida nada.',
-      template:'sudo nano /etc/CRED-SMB\n# contingut:\nusername={user}\npassword=TU_CONTRASENA\n\nsudo chmod 600 /etc/CRED-SMB\nsudo ls -l /etc/CRED-SMB',
+      template:'# 1) En la terminal:\nsudo nano /etc/CRED-SMB\n\n# 2) Dentro del archivo, solo estas dos líneas:\nusername={user}\npassword=TU_CONTRASENA\n\n# 3) Guarda (Ctrl+O, Intro, Ctrl+X) y en la terminal:\nsudo chmod 600 /etc/CRED-SMB\nsudo ls -l /etc/CRED-SMB',
       fields:[{key:'user', label:'Usuario del servidor', example:'crovirola'}],
-      warn:'El archivo tiene que quedar en <b>600</b>: si no, cualquiera del equipo puede leer la contraseña.'
+      warn:'No lo pegues todo de golpe: ve paso a paso. El <code>chmod 600</code> es extra (no sale en los apuntes) y evita que otros lean la contraseña.'
     },
     {
       title: 'U6. Montaje automático al arrancar', where:'ubuntu', shell:'bash',
       desc:'Añade la línea a <code>/etc/fstab</code>, prueba el montaje y recarga el sistema.',
-      template:'# afegir a /etc/fstab (línia del PPT 3.4):\n//{ip}/{share} {mnt} cifs _netdev,uid={luser},gid={lgroup},credentials=/etc/CRED-SMB 0 6\n\nsudo mkdir -p {mnt}\nsudo mount -a\nsudo systemctl daemon-reload\ndf -h | grep {mnt}',
+      template:'# 1) En la terminal:\nsudo mkdir -p {mnt}\nsudo nano /etc/fstab\n\n# 2) Al final del archivo, esta línea (la del PPT 3.4):\n//{ip}/{share} {mnt} cifs _netdev,uid={luser},gid={lgroup},credentials=/etc/CRED-SMB 0 6\n\n# 3) Guarda y en la terminal:\nsudo mount -a\nsudo systemctl daemon-reload\ndf -h | grep {mnt}',
       fields:[
         {key:'ip', label:'IP del servidor', global:'ip', example:'192.168.1.10'},
         {key:'share', label:'Recurso', example:'Info'},
@@ -2656,18 +2869,18 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
         {key:'lgroup', label:'Grupo local de Ubuntu', example:'alumne'}
       ],
       parts:[['_netdev','Recurso de red: espera a la red'],['uid / gid','Usuario y grupo locales propietarios'],['credentials=','Archivo con usuario y contraseña'],['mount -a','Prueba todas las líneas de fstab'],['daemon-reload','Aplica los cambios']],
-      warn:'Si <code>mount -a</code> da error, comenta la línea antes de reiniciar o Ubuntu no arrancará bien.'
+      warn:'No lo pegues todo de golpe: ve paso a paso. Si <code>mount -a</code> da error, comenta la línea en <code>/etc/fstab</code> antes de reiniciar.'
     },
     {
       title: 'U7. Montar al iniciar sesión con pam_mount', where:'ubuntu', shell:'bash',
       desc:'Monta la carpeta con las credenciales del usuario. La contraseña local tiene que coincidir con la del servidor.',
-      template:'sudo apt install cifs-utils libpam-mount\nsudo nano /etc/security/pam_mount.conf.xml\n\n<volume fstype="cifs" server="{ip}" path="{share}" mountpoint="{mnt}" options="uid=%(USER),dir_mode=0700,file_mode=0700,nosuid,nodev" />',
+      template:'# 1) En la terminal:\nsudo apt install cifs-utils libpam-mount\nsudo nano /etc/security/pam_mount.conf.xml\n\n# 2) Dentro del archivo, justo antes de </pam_mount>:\n<volume fstype="cifs" server="{ip}" path="{share}" mountpoint="{mnt}" options="uid=%(USER),dir_mode=0700,file_mode=0700,nosuid,nodev" />',
       fields:[
         {key:'ip', label:'IP del servidor', global:'ip', example:'192.168.1.10'},
         {key:'share', label:'Recurso', example:'Info'},
         {key:'mnt', label:'Punto de montaje', example:'/mnt/Info'}
       ],
-      warn:'La línea va <b>antes</b> de la etiqueta de cierre del archivo, no después.'
+      warn:'No lo pegues todo de golpe. La línea va <b>antes</b> de <code>&lt;/pam_mount&gt;</code>, no después.'
     },
     {
       title: 'U8. Comprobar el grupo lpadmin', where:'ubuntu', shell:'bash',
@@ -2687,14 +2900,14 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     {
       title: 'U10. Añadir la impresora por comando', where:'ubuntu', shell:'bash',
       desc:'Registra la impresora del servidor con su nombre, su ruta SMB y un driver.',
-      template:'lpadmin -p {printer} -v smb://{ip}/{share} -m everywhere -o printer-is-shared=false\nlpstat -p {printer}',
+      template:'sudo lpadmin -p {printer} -E -v "smb://{ip}/{url}" -m drv:///sample.drv/generic.ppd -o auth-info-required=username,password\nlpstat -p {printer}',
       fields:[
         {key:'printer', label:'Nombre en Ubuntu', example:'Departament1'},
         {key:'ip', label:'IP del servidor', global:'ip', example:'192.168.1.10'},
         {key:'share', label:'Nombre del recurso', example:'Departament 1'}
       ],
-      parts:[['-v','Dirección del recurso SMB'],['-m everywhere','Usa el driver recomendado sin descargarlo']],
-      warn:'Hace falta estar en el grupo <code>lpadmin</code> y ejecutar con <code>sudo</code>.'
+      parts:[['-v','Dirección del recurso SMB'],['%20','Es el espacio de «Departament 1» dentro de una dirección'],['-m …generic.ppd','Generic PostScript Printer, el driver de la práctica'],['auth-info-required','Pide usuario y contraseña al imprimir']],
+      warn:'El nombre en Ubuntu va <b>sin espacios</b>. Si el driver no existe en tu Ubuntu, búscalo con <code>lpinfo -m | grep -i postscript</code>.'
     },
     {
       title: 'U11. Conectarse indicando el dominio', where:'ubuntu', shell:'bash',
@@ -2770,10 +2983,10 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       fields:[{key:'printer', label:'Impresora', global:'printer', example:'Departament 1'}]
     },
     {
-      title: 'Ver los permisos finales de una carpeta', where:'dc', shell:'cmd',
+      title: 'Ver los permisos finales de una carpeta', where:'dc', shell:'ps',
       desc:'Última comprobación antes de capturar: propietario, herencia y entradas.',
       template:'icacls "{base}"\nGet-Acl "{base}" | Format-List Owner',
-      fields:[{key:'base', label:'Ruta de la carpeta', global:'base', example:'G:\\\\Shares'}]
+      fields:[{key:'base', label:'Ruta de la carpeta', global:'base', example:'G:\\Shares'}]
     }
   ].forEach(c => createBuilder(cc, c));
 
@@ -4023,7 +4236,7 @@ var b=el('button','btn fb','← Active Directory');b.id='fbtn';b.onclick=adHome;
 
 function t3GuideDoc(){var t=document.getElementById('t3GuideTpl');return t?t.innerHTML:''}
 function t3Guia(){FULL_KIND='ad_t3_guide';active=false;document.body.classList.add('full');
-var f=el('iframe');f.id='full';f.title='Manual de recursos compartidos';f.srcdoc=t3GuideDoc();document.body.appendChild(f);
+var f=el('iframe');f.id='full';f.title='Manual de recursos compartidos';f.srcdoc=t3GuideDoc();f.style.boxSizing='border-box';f.style.borderTop='64px solid #0f172a';document.body.appendChild(f);
 var b=el('button','btn fb',TR('\u2190 Recursos compartidos'));b.id='fbtn';b.onclick=recursos;document.body.appendChild(b);window.scrollTo({top:0,behavior:'smooth'})}
 
 function recursos(){rcInTest=false;cover({mode:'sox',title:TR('Recursos compartidos'),sub:TR('Manual para cuando necesites usar un recurso compartido'),icons:['📁','📘','🖨','💻','🗂','📋'],
@@ -4042,7 +4255,7 @@ var RCB=[
 ["comp","Quin és un dels avantatges de compartir recursos en una xarxa?",["Reducció de costos per no haver de duplicar recursos.","No cal configurar la seguretat.","Els recursos es poden compartir sense configuració prèvia.","Els usuaris no poden accedir als recursos des d'altres equips."],"Compartir evita comprar el mateix recurs (disc, impressora…) per a cada equip.",0,0],
 ["comp","Quin NO és un dels avantatges de compartir recursos en una xarxa?",["Facilitar la feina a usuaris, ja que poden accedir als recursos des de qualsevol equip.","Cap de les anteriors.","Centralitzar la gestió de la seguretat.","Reducció de costos per no haver de duplicar recursos."],"PPT 3.0 (diapo 6): reducció de costos, facilitar la feina i seguretat centralitzada SÓN avantatges. Per això és «Cap de les anteriors».",1,0],
 ["perm","Què succeeix si es desactiva l'herència de permisos en una carpeta?",["Els permisos existents s'eliminen i cal configurar-los de nou.","Els permisos esborren automàticament tots els accessos.","Es pot escollir entre conservar els permisos heretats com a propis o eliminar-los.","La carpeta es bloqueja per a tots els usuaris."],"Windows et pregunta: convertir els permisos heretats en explícits o treure'ls.",2,0],
-["perm","Quina afirmació és certa respecte els permisos bàsics de NTFS?",["Si només hi ha Modify no es poden veure els continguts del recurs.","Cap de les anteriors.","Full control permet realitzar qualsevol acció menys canviar el propietari.","Read & execute permet també afegir comentaris en un fitxer."],"Quan les opcions són «Si només hi ha Modify no es poden veure…», «Full control… menys canviar el propietari» i «Read & execute permet afegir comentaris»: totes són falses (PPT 3.1, diapo 7).",1,1],
+["perm","Quina afirmació és certa respecte els permisos bàsics de NTFS?",["Si només hi ha Modify no es poden veure els continguts del recurs.","Cap de les anteriors.","Full control permet realitzar qualsevol acció menys canviar el propietari.","Read & execute permet també afegir comentaris en un fitxer."],"Quan les opcions són «Si només hi ha Modify no es poden veure…», «Full control… menys canviar el propietari» i «Read & execute permet afegir comentaris»: totes són falses (PPT 3.1, diapo 7).",1,0],
 ["comp","Quina comanda de PowerShell s'utilitza per crear una carpeta compartida?",["New-SmbShare","New-ShareFolder","Set-SharePermissions","Create-SharedFolder"],"New-SmbShare -Name … -Path … crea el recurs compartit.",0,0],
 ["comp","Què permet el rol de File Server en un servidor Windows?",["Crear dominis.","Gestionar impressores.","Gestionar còpies de seguretat.","Compartir fitxers entre equips de la xarxa."],"File Server serveix per compartir fitxers i carpetes per la xarxa.",3,0],
 ["quo","Què és un filtre actiu en la configuració de recursos compartits?",["Permet guardar fitxers filtrats, però genera un avís.","No permet guardar fitxers filtrats segons les extensions definides.","Permet guardar qualsevol tipus de fitxer sense restriccions.","Només aplica als fitxers de text."],"Filtre actiu = bloqueja. Filtre passiu = deixa guardar però avisa.",1,0],
@@ -4053,7 +4266,7 @@ var RCB=[
 ["perm","Quina és la diferència entre privilegis i permisos?",["Els permisos defineixen drets sobre el sistema i els privilegis defineixen accés a objectes com fitxers i carpetes.","Els privilegis són només per a usuaris convidats.","No hi ha diferència entre privilegis i permisos.","Els privilegis defineixen drets sobre el sistema i els permisos defineixen accés a objectes com fitxers i carpetes."],"Privilegis = drets sobre el sistema (apagar, canviar l'hora…). Permisos = accés a objectes.",3,0],
 ["comp","El nom d'un recurs compartit ha de ser…",["Només ha de ser igual si té el símbol $.","Sempre diferent al nom local.","Sempre el mateix que el nom local.","Pot ser igual o diferent al nom local."],"El nom compartit pot coincidir amb el de la carpeta o ser un altre.",3,0],
 ["perm","Quin tipus de permisos té un usuari amb accés \"Read & Execute\" en una carpeta?",["Pot modificar els fitxers però no eliminar-los.","Pot veure el contingut i executar fitxers però no modificar-los.","Té control total sobre els fitxers.","Pot eliminar la carpeta."],"Read & execute: veure i executar, però no modificar ni esborrar.",1,0],
-["perm","Què són els permisos NTFS?",["Són els permisos que s'utilitzen en el format que se sol utilitzar pels volums. Per gestionar-los només cal anar a Propietats → Seguretat → NTFS.","Són els permisos que s'utilitzen en el format que se sol utilitzar pels volums. Per gestionar-los només cal anar a Propietats → Seguretat → Avançat.","Són els permisos que s'utilitzen en el format que se sol utilitzar pels volums. Per gestionar-los només cal anar a Propietats → Seguretat.","Són els amics que poden veure i fer transaccions a la teva Wallet de criptomonedes."],"PPT 3.1 (diapo 3): la gestió s'ha de fer SEMPRE a Propietats → Seguretat → Avançat. MAI a Propietats → Seguretat.",1,1],
+["perm","Què són els permisos NTFS?",["Són els permisos que s'utilitzen en el format que se sol utilitzar pels volums. Per gestionar-los només cal anar a Propietats → Seguretat → NTFS.","Són els permisos que s'utilitzen en el format que se sol utilitzar pels volums. Per gestionar-los només cal anar a Propietats → Seguretat → Avançat.","Són els permisos que s'utilitzen en el format que se sol utilitzar pels volums. Per gestionar-los només cal anar a Propietats → Seguretat.","Són els amics que poden veure i fer transaccions a la teva Wallet de criptomonedes."],"PPT 3.1 (diapo 3): la gestió s'ha de fer SEMPRE a Propietats → Seguretat → Avançat. MAI a Propietats → Seguretat.",1,0],
 ["comp","Quin és el propòsit de crear una unitat de xarxa amb una GPO (Group Policy Object)?",["Fer que la unitat sigui visible només als administradors.","Reduir la càrrega de la xarxa.","Eliminar la necessitat de permisos locals.","Muntar automàticament la unitat per als usuaris sense necessitat d'un script."],"La GPO munta la unitat sola a cada usuari, sense scripts.",3,0],
 ["comp","Què implica crear una carpeta compartida amb el caràcter $ al final del nom?",["La carpeta es bloquejarà per als usuaris externs.","La carpeta serà accessible només per administradors.","La carpeta es farà invisible als usuaris de la xarxa.","La carpeta tindrà permisos automàtics de control total."],"Amb $ el recurs és ocult: no surt al llistar, però s'obre escrivint la ruta.",2,0],
 ["quo","Quin tipus de quota impedeix que un usuari superi el límit d'espai assignat?",["Hard quota","Quota temporal","Quota dinàmica","Soft quota"],"Hard quota no deixa passar el límit; soft quota només avisa.",0,0],
@@ -4063,8 +4276,8 @@ var RCB=[
 ["lin","Quin protocol s'utilitza per accedir als recursos compartits de Windows des de Linux?",["NFS","HTTP","FTP","CIFS/SMB"],"Windows comparteix amb SMB (CIFS); Linux hi accedeix amb smbclient o mount -t cifs.",3,0],
 ["comp","Què cal tenir en compte quan planifiquem els recursos compartits?",["Els recursos han d'estar en el mateix volum de disc que el sistema, i és interessant tenir present la necessitat de còpies de seguretat.","Els recursos han d'estar en un volum de disc diferent del sistema, però no cal tenir en compte les còpies de seguretat.","Els recursos han d'estar en un volum de disc diferent del sistema, i és interessant tenir present la necessitat de còpies de seguretat.","No cal planificar els recursos compartits, es treballen segons surtin les necessitats."],"Dades en un volum a part del sistema i pensant en les còpies de seguretat.",2,0],
 ["comp","Què és la compartició de fitxers en un sistema operatiu en xarxa?",["Copiar fitxers sense cap tipus de protecció.","Permetre als usuaris de la xarxa accedir i modificar fitxers de manera segura.","Desar fitxers en un dispositiu USB extern.","L'emmagatzematge exclusiu de fitxers a l'ordinador local de manera segura."],"Compartir = accés des de la xarxa, controlat amb permisos.",1,0],
-["perm","Qui pot ser propietari d'un recurs?",["Usuaris i grups","Només grups","Només usuaris","Usuaris, grups i unitats organitzatives"],"PPT 3.1 (diapo 4): el propietari pot ser un usuari o un grup.",0,1],
-["perm","Què és l'herència en permisos NTFS?",["Fa que els permisos es propaguin de la carpeta a subcarpetes.","Fa que els permisos es propaguin de l'arrel a la carpeta.","És una manera de dir en quin usuari confies si et passa alguna cosa.","Fa que els permisos es propaguin de la carpeta cap a l'arrel."],"Els permisos baixen des de la carpeta mare. Moodle dona per dolentes «de la carpeta a subcarpetes» i «de la carpeta cap a l'arrel»; l'única que queda amb sentit és «de l'arrel a la carpeta».",1,1],
+["perm","Qui pot ser propietari d'un recurs?",["Usuaris i grups","Només grups","Només usuaris","Usuaris, grups i unitats organitzatives"],"PPT 3.1 (diapo 4): el propietari pot ser un usuari o un grup.",0,0],
+["perm","Què és l'herència en permisos NTFS?",["Fa que els permisos es propaguin de la carpeta a subcarpetes.","Fa que els permisos es propaguin de l'arrel a la carpeta.","És una manera de dir en quin usuari confies si et passa alguna cosa.","Fa que els permisos es propaguin de la carpeta cap a l'arrel."],"Els permisos baixen des de la carpeta mare. Moodle dona per bona «de l'arrel a la carpeta» i per dolentes «de la carpeta a subcarpetes» i «de la carpeta cap a l'arrel».",1,0],
 ["perm","Què passa si un usuari té permisos de lectura local, però se li assigna Full Control en permisos remots?",["Aplica sempre el permís més restrictiu, en aquest cas lectura.","Es generen permisos conflictius i es bloqueja l'accés.","L'usuari pot modificar tots els fitxers.","L'usuari no podrà accedir al recurs."],"Entre NTFS i recurs compartit guanya sempre el més restrictiu.",0,0],
 ["perm","Quins són els permisos remots bàsics en una carpeta compartida?",["Full Control, Change i Read","Full Control, Modify i Read & Execute","Execute, Modify i Write","List, Edit i Share"],"PPT 3.2 (diapo 3): només hi ha 3 permisos remots: Full control, Change i Read.",0,0],
 ["quo","Quina és la funció del rol \"File Server Resource Manager\" en Windows Server?",["Permetre la configuració de quotes i filtres en les carpetes.","Instal·lar actualitzacions automàticament.","Gestionar els usuaris del domini.","Crear còpies de seguretat dels fitxers."],"FSRM = quotes, filtres de fitxers i informes.",0,0],
@@ -4076,12 +4289,12 @@ var RCB=[
 ["perm","Què és el Principal d'una entrada de permisos NTFS?",["És el propietari del recurs. Per tant pot administrar l'entrada de permisos.","És l'usuari o grup al que li aplica l'entrada de permisos.","És l'usuari o grup que pot administrar l'entrada de permisos.","És la persona que pot administrar l'entrada de permisos."],"PPT 3.1 (diapo 6): Principal = a quin usuari o grup aplica l'entrada.",1,0],
 ["perm","Com es pot comprovar l'accés efectiu d'un usuari a una carpeta compartida?",["Obrint la carpeta amb permisos d'administrador.","A la pestanya Advanced Security Settings → Effective Access.","Utilitzant la configuració de seguretat bàsica.","Utilitzant la comanda Get-EffectiveAccess."],"Effective Access calcula què pot fer de veritat un usuari sumant permisos locals i remots.",1,0],
 ["quo","Quina és la diferència entre una hard quota i una soft quota?",["No existeixen els conceptes hard quota i soft quota.","Tots dos deixen superar el límit, i hard quota genera un avís d'error, mentre que soft quota genera un avís informatiu.","Hard quota no permet superar el límit, mentre que soft quota no fa res.","Hard quota no permet superar el límit, mentre que soft només genera un avís."],"Hard = bloqueja. Soft = deixa passar però avisa.",3,0],
-["imp","Quins avantatges té instal·lar i compartir una impressora local respecte altres opcions?",["La impressora pot estar en qualsevol lloc i la seva gestió es fa de manera centralitzada.","Cap de les anteriors.","La impressora pot estar en qualsevol lloc.","La impressora es pot gestionar de manera centralitzada."],"PPT 3.3 (diapo 4): la local va connectada a un equip, així que no pot estar en qualsevol lloc, i la gestió centralitzada és de la impressora en xarxa en un servidor.",1,1],
+["imp","Quins avantatges té instal·lar i compartir una impressora local respecte altres opcions?",["La impressora pot estar en qualsevol lloc i la seva gestió es fa de manera centralitzada.","Cap de les anteriors.","La impressora pot estar en qualsevol lloc.","La impressora es pot gestionar de manera centralitzada."],"PPT 3.3 (diapo 4): la local va connectada a un equip, així que no pot estar en qualsevol lloc, i la gestió centralitzada és de la impressora en xarxa en un servidor.",1,0],
 ["imp","Quins avantatges té instal·lar i compartir una impressora en xarxa en un servidor respecte altres opcions?",["La impressora pot estar en qualsevol lloc.","La impressora pot estar en qualsevol lloc i la seva gestió es fa de manera centralitzada.","Cap de les anteriors.","La impressora es pot gestionar de manera centralitzada."],"PPT 3.3 (diapos 3 i 4): en xarxa pot estar en qualsevol lloc i, com que és en un servidor, es gestiona centralitzadament. Les dues coses alhora.",1,0],
 ["lin","Què significa el concepte transparència quan parlem d'integració de sistemes?",["L'usuari ha de poder seguir fent servir els mateixos serveis només si no nota cap diferència.","L'usuari ha de poder accedir a un escriptori remot de l'altre sistema operatiu.","L'usuari ha de poder seguir fent servir els mateixos serveis, encara que sigui més complicat.","L'usuari ha de poder seguir fent servir els mateixos serveis intentant que no noti diferències."],"PPT 3.0 (diapo 10): l'usuari no ha de notar diferència; mateix usuari del domini i mateixos recursos.",3,0],
 ["lin","Què indica l'error “Permission denied” en intentar muntar un recurs compartit des de Linux?",["El servidor està fora de línia.","L'usuari no té els permisos necessaris per accedir al recurs.","La configuració de xarxa és incorrecta.","El recurs compartit no existeix."],"Permission denied = permís denegat: el servidor respon, però l'usuari no hi té accés.",1,0],
 ["perm","Quina afirmació és certa respecte l'herència en permisos NTFS?",["Una vegada deshabilitada es poden modificar totes les entrades lliurement.","Quan s'habilita de nou cal afegir les entrades de la carpeta mare manualment.","Quan es deshabilita i se selecciona \"esborrar totes les entrades heretades\" s'eliminen totes les entrades de permisos del recurs.","Quan es deshabilita i se selecciona \"convertir totes les entrades heretades en pròpies\" aquestes entrades es mantenen, però no es poden modificar."],"Sense herència les entrades són pròpies de la carpeta i es poden canviar.",0,0],
-["perm","Quina afirmació és certa respecte els permisos bàsics de NTFS?",["Modify permet realitzar qualsevol acció menys eliminar el recurs.","Read & execute permet veure els continguts d'un fitxer, sense excepcions.","Full control permet realitzar qualsevol acció menys canviar el propietari.","Cap de les anteriors."],"Quan surt l'opció «Modify… menys eliminar el recurs»: aquí «Cap de les anteriors» és incorrecta segons Moodle. PPT 3.1 (diapo 7): Read & execute permet veure els continguts de fitxers i carpetes i executar programes.",1,1],
+["perm","Quina afirmació és certa respecte els permisos bàsics de NTFS?",["Modify permet realitzar qualsevol acció menys eliminar el recurs.","Read & execute permet veure els continguts d'un fitxer, sense excepcions.","Full control permet realitzar qualsevol acció menys canviar el propietari.","Cap de les anteriors."],"Quan surt l'opció «Modify… menys eliminar el recurs»: aquí «Cap de les anteriors» i «Full control…» són incorrectes segons Moodle. PPT 3.1 (diapo 7): Read & execute permet veure els continguts de fitxers i carpetes i executar programes.",1,0],
 ["lin","Quin és l'objectiu d'un sistema informàtic heterogeni en el context del mòdul?",["Permetre que un únic tipus de maquinari gestioni tots els serveis de la xarxa de manera centralitzada.","Aconseguir que màquines amb diferent maquinari i programari facin servir serveis de la xarxa.","Facilitar la connexió només entre màquines que utilitzen el mateix sistema operatiu.","Assegurar que totes les màquines utilitzin el mateix sistema operatiu per a garantir la compatibilitat."],"PPT 3.0 (diapo 8): maquinari i programari diferent que han d'interaccionar entre ells.",1,0],
 ["lin","Quin avantatge ofereix el paquet cifs-utils en sistemes Linux?",["Millora la seguretat del sistema.","Permet accedir a carpetes compartides de Windows.","Facilita el muntatge de recursos CIFS/SMB","Permet crear fitxers de configuració del servidor."],"PPT 3.4 (diapo 4): smbclient permet accedir als recursos; cifs-utils permet muntar-los.",2,0]
 ];
@@ -4155,7 +4368,7 @@ function rcAnswers(){
 rcInTest=false;rcShell();enter('rcans');
 var back=el('button','btn alt','← Recursos compartidos');back.onclick=recursos;box.appendChild(back);
 var h=el('h2','c','Respuestas test');h.style.fontSize='2rem';h.style.margin='14px 0 2px';box.appendChild(h);
-box.appendChild(el('p','c meta',TR('Una respuesta por pregunta, numeradas. Las que ponen «deducida» son las que Moodle no corrige y se han sacado del temario.')));
+box.appendChild(el('p','c meta',TR('Una respuesta por pregunta, numeradas. Las 45 están comprobadas con intentos corregidos por Moodle.')));
 var inp=el('input','inp');inp.type='text';inp.placeholder='Buscar pregunta o respuesta…';inp.setAttribute('aria-label','Buscar pregunta');box.appendChild(inp);
 var listBox=el('div');box.appendChild(listBox);
 function row(i){
@@ -4200,7 +4413,7 @@ var PAIRS=[
 ['Las 45 preguntas siempre en el mismo orden y con las opciones en el mismo sitio, para memorizar','Les 45 preguntes sempre en el mateix ordre i amb les opcions al mateix lloc, per memoritzar'],
 ['Las 45 preguntas del Pretest Tema 3 con su respuesta correcta','Les 45 preguntes del Pretest Tema 3 amb la resposta correcta'],
 ['11 preguntas al azar que van rotando entre las 45 del Pretest Tema 3','11 preguntes a l’atzar que van rotant entre les 45 del Pretest Tema 3'],
-['Una respuesta por pregunta, numeradas. Las que ponen «deducida» son las que Moodle no corrige y se han sacado del temario.','Una resposta per pregunta, numerades. Les que posen «deducida» són les que Moodle no corregeix i s’han tret del temari.'],
+['Una respuesta por pregunta, numeradas. Las 45 están comprobadas con intentos corregidos por Moodle.','Una resposta per pregunta, numerades. Les 45 estan comprovades amb intents corregits per Moodle.'],
 ['Pretest Tema 3 · Test y respuestas','Pretest Tema 3 · Test i respostes'],
 ['Manual para cuando necesites usar un recurso compartido','Manual per quan necessitis fer servir un recurs'],
 ['Permisos, carpetas, cuotas, impresoras y Ubuntu: gráfico y comandos','Permisos, carpetes, quotes, impressores i Ubuntu: gràfica i comandes'],
