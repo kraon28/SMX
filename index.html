@@ -407,6 +407,38 @@ html,body{scroll-behavior:smooth}
 @media (hover:none){:where(.btn,.opt,.mb):not(:disabled):hover{transform:none}}
 @media (prefers-reduced-motion:reduce){html,body{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* ===== Fi suavitat ===== */
+/* ===== Simulador de notas (Programació) ===== */
+.np-w{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
+.np-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-size:.86rem}
+.np-chip i,.np-row i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.np-chip b{color:#ffe08a}.np-chip small{opacity:.7}
+.np-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+.np-t{border-radius:20px;padding:16px 18px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+.np-t h3{margin:0 0 8px;font-size:1.2rem;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.np-t h3 small{font-size:.78rem;font-weight:600;color:#8be9fd}
+.np-r{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.np-r label{flex:1;display:flex;flex-direction:column;cursor:pointer}
+.np-r label span{font-size:.76rem;opacity:.7}
+.np-in{width:80px;padding:9px 10px;border-radius:12px;border:2px solid rgba(255,255,255,.28);background:rgba(0,0,0,.25);color:#fff;font:inherit;font-weight:700;font-size:1.05rem;text-align:center}
+.np-in:focus{outline:none;border-color:#8be9fd;box-shadow:0 0 0 3px rgba(139,233,253,.25)}
+.np-in.bad{border-color:#ff6b6b;box-shadow:0 0 0 3px rgba(255,107,107,.25)}
+.np-res{margin-top:18px;border-radius:22px;padding:18px 20px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08)}
+.np-big{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.np-big b{font-size:2.6rem;line-height:1.1;font-family:'Fredoka',system-ui,sans-serif}
+.np-tag{padding:4px 12px;border-radius:999px;font-size:.84rem;font-weight:700}
+.np-ok{background:rgba(22,163,106,.4);color:#c4ffe2}.np-ko{background:rgba(229,72,77,.4);color:#ffd6d8}.np-pd{background:rgba(255,255,255,.15)}
+.np-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:12px 0 6px;display:flex}
+.np-bar i{display:block;height:100%;transition:width .4s}
+.np-rows{margin-top:12px;display:grid;gap:6px}
+.np-row{display:flex;align-items:center;gap:10px;font-size:.93rem}
+.np-row .np-l{font-weight:700}.np-row .np-m{flex:1;opacity:.75;font-size:.85rem}
+.np-need{margin-top:14px;border-radius:18px;padding:16px 18px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.16);line-height:1.55}
+.np-need>.np-in{width:70px;margin-left:6px;padding:6px 8px}
+.np-msg{margin-top:10px;font-size:1.02rem}.np-msg b{color:#ffe08a}
+.np-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.np-warn{margin-top:10px;padding:9px 12px;border-radius:12px;background:rgba(242,140,24,.28);color:#ffe2bf;font-size:.92rem}
+.np-info{margin-top:14px;border-radius:18px;padding:14px 18px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);font-size:.9rem;line-height:1.5}
+.np-info ul{margin:6px 0 0;padding-left:20px}.np-info li{margin:3px 0}
 </style>
 </head>
 <body class="pt">
@@ -3237,7 +3269,7 @@ else box.appendChild(el('p','c','¡Sin fallos! Perfecto.'));
 var n=el('div','nav'),b2=el('button','btn alt','Menú');b2.onclick=home;
 var b1=el('button','btn','Otra ronda');b1.onclick=beginQ;n.appendChild(b2);n.appendChild(b1);box.appendChild(n);window.scrollTo({top:0,behavior:'smooth'})}
 // ===== Menú principal: Serveis =====
-function hdr(p){var wp=document.querySelector('.wrap');if(wp)wp.classList.remove('wide');var T_=p==='smx'?['SMX 2','CFGM · Sistemas Microinformáticos y Redes']:p==='sox'?['SOX','Active Directory y recursos compartidos']:p==='ad'?['Active Directory','Apuntes y práctica']:p==='rc'?['Recursos compartidos','Pretest Tema 3 · Test y respuestas']:p==='his'?['Historial','Tests anteriores y tus respuestas']:p==='sp'?['Seguretat activa','Test T3: 50 preguntas con respuestas']:p==='seg'?['Seguretat','RAID · Copias de seguridad y RAID']:p==='ftp'?['Practica FTP','PPTX T2 · servidors FTP']:p?['Servicios en red','MP07 · Práctica para el examen']:['Practica DNS','Test, preguntas escritas y ayuda cuando fallas'];
+function hdr(p){var wp=document.querySelector('.wrap');if(wp)wp.classList.remove('wide');var T_=p==='smx'?['SMX 2','CFGM · Sistemas Microinformáticos y Redes']:p==='sox'?['SOX','Active Directory y recursos compartidos']:p==='ad'?['Active Directory','Apuntes y práctica']:p==='rc'?['Recursos compartidos','Pretest Tema 3 · Test y respuestas']:p==='his'?['Historial','Tests anteriores y tus respuestas']:p==='sp'?['Seguretat activa','Test T3: 50 preguntas con respuestas']:p==='seg'?['Seguretat','RAID · Copias de seguridad y RAID']:p==='ftp'?['Practica FTP','PPTX T2 · servidors FTP']:p==='prog'?['Programació','Python, C# y Unity · Simulador de notas']:p?['Servicios en red','MP07 · Práctica para el examen']:['Practica DNS','Test, preguntas escritas y ayuda cuando fallas'];
 document.getElementById('hT').textContent=TR(T_[0]);document.getElementById('hP').textContent=TR(T_[1]);
 document.getElementById('hm').style.display=p?'none':'';box.classList.toggle('clear',!!p)}
 function cover(o){
@@ -3274,7 +3306,85 @@ items:[{name:'Active Directory',desc:'Temas 2.1 – 2.6: apuntes, guía y ejerci
 function smx(){cover({mode:'smx',title:'SMX\u00a02',sub:'Sistemas Microinformáticos y Redes',icons:['💻','🖧','🖨️','🔧','📶','🖱️','⌨️','🛜'],
 items:[{name:'Serveis',desc:'Servicios en red: DNS y más',svg:SVG_SRV,go:portal},
 {name:'Seguretat',desc:'Copias de seguridad, RAID y almacenamiento',svg:SVG_SEG,go:seguretat},
-{name:'SOX',desc:'Active Directory y recursos compartidos',svg:SVG_SOX,go:sox}]})}
+{name:'SOX',desc:'Active Directory y recursos compartidos',svg:SVG_SOX,go:sox},
+{name:'Programació',desc:'Python, C# y Unity · simulador de notas',svg:SVG_PROG,go:prog}]})}
+// ===== Programació · Simulador de notas =====
+var SVG_PROG='<svg class="gl" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="6" y="10" width="52" height="38" rx="7" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="3"/><path d="M23 22l-8 7 8 7M41 22l8 7-8 7M35 19l-6 20" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 55h16M32 48v7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
+var SVG_CALC='<svg class="gl" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="13" y="6" width="38" height="52" rx="7" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="3"/><rect x="19" y="12" width="26" height="10" rx="2.5" fill="#fff"/><g fill="#fff"><circle cx="23" cy="31" r="3"/><circle cx="32" cy="31" r="3"/><circle cx="41" cy="31" r="3"/><circle cx="23" cy="40" r="3"/><circle cx="32" cy="40" r="3"/><circle cx="41" cy="40" r="3"/><circle cx="23" cy="49" r="3"/><circle cx="32" cy="49" r="3"/></g><rect x="38" y="37" width="6" height="15" rx="3" fill="#ffe08a"/></svg>';
+function prog(){cover({mode:'prog',title:'Programació',sub:'Python, C# y Unity',icons:['🐍','💻','🎮','⌨️','🧠','🖥️','🕹️','📄'],
+items:[{name:'Simulador notas',desc:'Calcula tu nota: exámenes 50% · apuntes 10% · juego 40%',svg:SVG_CALC,go:notasProg}],back:['← SMX 2',smx]})}
+var NP_KEY='progNotas';
+var NP_DEF=[
+ {id:'py',name:'Python',ic:'🐍',items:[['py1','Examen 1','ex'],['py2','Examen 2','ex'],['py3','Examen 3','ex'],['pya','Apuntes Python','ap']]},
+ {id:'cs',name:'C#',ic:'💻',items:[['cs1','Examen 1','ex'],['cs2','Examen 2','ex'],['csa','Apuntes C#','ap']]},
+ {id:'un',name:'Unity',ic:'🎮',items:[['un','Juego','jg']]}];
+var NP_W={ex:.5,ap:.1,jg:.4},NP_N={ex:'Exámenes',ap:'Apuntes',jg:'Juego Unity'},NP_C={ex:'#8be9fd',ap:'#ffe08a',jg:'#ff9ecb'};
+function npLoad(){try{var v=JSON.parse(localStorage.getItem(NP_KEY));if(v)return v}catch(e){}return window._np||{}}
+function npSave(v){window._np=v;try{localStorage.setItem(NP_KEY,JSON.stringify(v))}catch(e){}}
+function npCnt(k){var n=0;NP_DEF.forEach(function(t){t.items.forEach(function(it){if(it[2]===k)n++})});return n}
+function npWt(k){return NP_W[k]/npCnt(k)}
+function npNum(s){if(s===undefined||s===null)return null;s=String(s).trim().replace(',','.');if(s==='')return null;var n=Number(s);return isFinite(n)&&n>=0&&n<=10?n:NaN}
+function npFmt(n){return (Math.round(n*100)/100).toLocaleString('es-ES',{maximumFractionDigits:2})}
+function npRound(n){return n>=4.5&&n<5?4:Math.round(n)}
+function npPct(w){return (Math.round(w*1000)/10).toLocaleString('es-ES')+'%'}
+function npCalc(v){var r={got:0,wf:0,wl:0,miss:[],bad:0,cat:{ex:[0,0],ap:[0,0],jg:[0,0]},top:{}};
+ NP_DEF.forEach(function(t){var s=0,n=0;t.items.forEach(function(it){var x=npNum(v[it[0]]),w=npWt(it[2]),c=r.cat[it[2]];
+  if(x===null||isNaN(x)){if(x!==null)r.bad++;r.wl+=w;r.miss.push(t.name+' · '+it[1]);return}
+  r.got+=x*w;r.wf+=w;c[0]+=x;c[1]++;if(it[2]==='ex'){s+=x;n++}});r.top[t.id]=n?s/n:null});return r}
+function notasProg(){
+ active=false;hdr('prog');box.classList.remove('clear');box.innerHTML='';enter('npr');
+ var v=npLoad();
+ var back=el('button','btn alt','← Programació');back.onclick=prog;box.appendChild(back);
+ var h=el('h2','c','Simulador de notas');h.style.fontSize='2rem';h.style.margin='14px 0 2px';box.appendChild(h);
+ box.appendChild(el('p','c meta','Pon las notas que ya tienes (de 0 a 10). Deja en blanco las que te faltan y te digo qué necesitas para aprobar.'));
+ var ws=el('div','np-w');[['ex','5 exámenes · '+npPct(npWt('ex'))+' cada uno'],['ap','2 entregas · '+npPct(npWt('ap'))+' cada una'],['jg','1 juego']].forEach(function(a){
+  var c=el('span','np-chip');c.innerHTML='<i style="background:'+NP_C[a[0]]+'"></i>'+NP_N[a[0]]+' <b>'+npPct(NP_W[a[0]])+'</b> <small>'+a[1]+'</small>';ws.appendChild(c)});box.appendChild(ws);
+ var g=el('div','np-grid'),ins=[];
+ NP_DEF.forEach(function(t){var c=el('div','np-t');var hh=el('h3');hh.appendChild(el('span','',t.ic+' '+t.name));var av=el('small');av.id='npav_'+t.id;hh.appendChild(av);c.appendChild(hh);
+  t.items.forEach(function(it){var r=el('div','np-r'),lb=el('label');lb.htmlFor='np_'+it[0];lb.appendChild(el('b','',it[1]));lb.appendChild(el('span','',NP_N[it[2]]+' · '+npPct(npWt(it[2]))+' de la nota'));
+   var inp=el('input','np-in');inp.id='np_'+it[0];inp.type='text';inp.inputMode='decimal';inp.placeholder='—';inp.autocomplete='off';inp.value=v[it[0]]||'';inp.setAttribute('aria-label',t.name+' '+it[1]+' (0 a 10)');
+   inp.oninput=function(){v[it[0]]=inp.value.trim();npSave(v);npUpd(v)};ins.push(inp);
+   r.appendChild(lb);r.appendChild(inp);c.appendChild(r)});g.appendChild(c)});
+ box.appendChild(g);
+ var res=el('div','np-res');res.id='npres';res.setAttribute('aria-live','polite');box.appendChild(res);
+ var nd=el('div','np-need');nd.appendChild(document.createTextNode('Nota que quiero sacar: '));var ob=el('input','np-in');ob.type='text';ob.inputMode='decimal';ob.value=v._obj||'5';ob.setAttribute('aria-label','Nota objetivo');
+ ob.oninput=function(){v._obj=ob.value.trim();npSave(v);npUpd(v)};nd.appendChild(ob);var nt=el('div','np-msg');nt.id='npmsg';nd.appendChild(nt);box.appendChild(nd);
+ var inf=el('div','np-info');inf.innerHTML='<b>📋 Según la presentación del módulo (MS001)</b><ul><li>Las prácticas que <b>no entregas</b> cuentan como un <b>0</b>.</li><li>En el boletín la nota se redondea al entero más cercano, pero <b>de 4,5 a 4,99 se queda en 4</b>.</li><li>Si faltas a una prueba sin justificante oficial, <b>no se repite</b>. Con más del 20% de faltas puedes perder la 1ª convocatoria.</li><li>Una práctica copiada (o hecha por una IA sin entenderla) cuenta como un <b>1</b>.</li><li>Lo suspendido se recupera en la 2ª convocatoria, en junio.</li><li>Horas: Python 24 h · C# 16 h · Unity 26 h (certificado Unity User).</li></ul>';box.appendChild(inf);
+ var bb=el('div','np-btns');var ex=el('button','btn alt','Rellenar ejemplo');ex.onclick=function(){if(Object.keys(v).some(function(k){return k!=='_obj'&&v[k]})&&!confirm('¿Sustituir tus notas por un ejemplo?'))return;v={py1:'6',py2:'7.5',py3:'',pya:'8',cs1:'5',cs2:'',csa:'',un:'',_obj:v._obj||'5'};npSave(v);notasProg()};
+ var rs=el('button','btn alt','Borrar mis notas');rs.onclick=function(){if(confirm('¿Borrar todas las notas de Programació?')){npSave({});notasProg()}};bb.appendChild(ex);bb.appendChild(rs);box.appendChild(bb);
+ npUpd(v);LK=''}
+function npUpd(v){
+ var r=npCalc(v);
+ NP_DEF.forEach(function(t){t.items.forEach(function(it){var e=document.getElementById('np_'+it[0]);if(e)e.classList.toggle('bad',isNaN(npNum(v[it[0]])))});
+  var a=document.getElementById('npav_'+t.id);if(a)a.textContent=t.id==='un'?'':(r.top[t.id]===null?'':'media exámenes '+npFmt(r.top[t.id]))});
+ var res=document.getElementById('npres'),msg=document.getElementById('npmsg');if(!res)return;res.innerHTML='';
+ var done=r.wl<1e-9,top=el('div','np-big');
+ if(!r.wf){top.appendChild(el('b','','— / 10'));top.appendChild(el('span','np-tag np-pd','Sin notas todavía'))}
+ else if(done){top.appendChild(el('b','',npFmt(r.got)+' / 10'));top.appendChild(el('span','np-tag '+(r.got>=5?'np-ok':'np-ko'),r.got>=5?'Aprobado':'Suspendido'));top.appendChild(el('span','np-tag np-pd','Boletín: '+npRound(r.got)));top.appendChild(el('span','meta','Nota final de Programació'))}
+ else{var cur=r.got/r.wf;top.appendChild(el('b','',npFmt(cur)+' / 10'));top.appendChild(el('span','np-tag '+(cur>=5?'np-ok':'np-ko'),cur>=5?'Vas aprobando':'Vas suspendiendo'));top.appendChild(el('span','np-tag np-pd','Boletín: '+npRound(cur)));top.appendChild(el('span','meta','Media con lo que has puesto ('+npPct(r.wf)+' de la nota)'))}
+ res.appendChild(top);
+ var nr=(done?r.got:r.wf?r.got/r.wf:0);if(r.wf&&nr>=4.5&&nr<5)res.appendChild(el('div','np-warn','⚠️ Entre 4,5 y 4,99 el boletín pone un 4: no se redondea hacia arriba, necesitas un 5 de verdad.'));
+ var bar=el('div','np-bar');['ex','ap','jg'].forEach(function(k){var i=el('i');i.style.background=NP_C[k];i.style.width=(r.cat[k][0]*npWt(k)*10)+'%';i.title=NP_N[k];bar.appendChild(i)});res.appendChild(bar);
+ res.appendChild(el('div','meta','Puntos conseguidos: '+npFmt(r.got)+' de 10'+(done?'':' · quedan '+npFmt(r.wl*10)+' puntos por jugar')));
+ var tb=el('div','np-rows');['ex','ap','jg'].forEach(function(k){var c=r.cat[k],n=npCnt(k),row=el('div','np-row');
+  row.innerHTML='<i style="background:'+NP_C[k]+'"></i><span class="np-l"></span><span class="np-m"></span><b></b>';
+  row.querySelector('.np-l').textContent=NP_N[k]+' ('+npPct(NP_W[k])+')';
+  row.querySelector('.np-m').textContent=c[1]?(n>1?'media '+npFmt(c[0]/c[1])+' · '+c[1]+'/'+n+' puestas':'nota '+npFmt(c[0])):'sin nota';
+  row.querySelector('b').textContent=npFmt(c[0]*npWt(k))+' / '+npFmt(NP_W[k]*10);tb.appendChild(row)});res.appendChild(tb);
+ var o=npNum(v._obj||'5');msg.innerHTML='';
+ if(o===null||isNaN(o)){msg.textContent='Pon una nota objetivo entre 0 y 10.';return}
+ if(r.bad){msg.textContent='Hay notas mal escritas (en rojo). Usa números de 0 a 10, por ejemplo 7,5.';return}
+ if(done){msg.innerHTML=r.got>=o?'✅ Has llegado a tu objetivo de <b>'+npFmt(o)+'</b>.':'❌ Te has quedado a <b>'+npFmt(o-r.got)+'</b> puntos de tu objetivo de <b>'+npFmt(o)+'</b>.';return}
+ var need=(o-r.got)/r.wl,mx=r.got+10*r.wl,s='';
+ if(need<=0)s='✅ Ya tienes el <b>'+npFmt(o)+'</b> asegurado aunque saques 0 en lo que falta.';
+ else if(need>10)s='❌ No llegas al <b>'+npFmt(o)+'</b>: aunque saques 10 en todo lo que falta, la nota máxima posible es <b>'+npFmt(mx)+'</b>.';
+ else s='🎯 Para sacar un <b>'+npFmt(o)+'</b> necesitas una media de <b>'+npFmt(Math.ceil(need*100-1e-6)/100)+'</b> en lo que te falta.';
+ msg.innerHTML=s;
+ var ul=el('div','meta');ul.style.marginTop='8px';ul.textContent='Te falta: '+r.miss.join(', ')+'. Con lo que tienes, tu nota final estará entre '+npFmt(r.got)+' (si sacas 0) y '+npFmt(mx)+' (si sacas 10).';msg.appendChild(ul);
+ var wj=npWt('jg');
+ if(r.miss.indexOf('Unity · Juego')>=0&&r.wl-wj>1e-9&&need>0&&need<=10){var ot=(o-r.got)/wj,jg=el('div','meta');jg.style.marginTop='6px';
+  jg.innerHTML='🎮 El juego vale el <b>40%</b>: '+(ot<=10?'aunque sacaras 0 en lo demás que falta, te bastaría un <b>'+npFmt(Math.ceil(ot*100-1e-6)/100)+'</b> en el juego.':'solo con el juego no llegas, también necesitas nota en lo demás que falta.');msg.appendChild(jg)}
+}
 var SVG_FW='<svg class="gl" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="3" stroke-linejoin="round"><rect x="6" y="10" width="52" height="36" rx="4"/><path d="M6 22h52M6 34h52M24 10v12M42 10v12M15 22v12M33 22v12M50 22v12M24 34v12M42 34v12" fill="none" stroke-width="2.5"/></g><path d="M6 56h14l4-7 6 12 5-8 3 3h20" fill="none" stroke="#8affc1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></path></svg>';
 function seguretat(){cover({mode:'seg',title:'Seguretat',sub:'Elige el test que quieres practicar',icons:['🔒','💾','🛡️','🗄️','📀','🧯','☁️','🔑'],
 items:[{name:'RAID',desc:'64 preguntas tipo test sobre RAID, copias de seguridad y particiones',svg:SVG_RAID,go:raidHome},
@@ -4498,7 +4608,7 @@ var PAIRS=[
 ['Historial FTP','Historial FTP'],['Tus tests de FTP y tus respuestas','Els teus tests de FTP i les teves respostes']
 ];
 function TR(x){var s=String(x);if(LANG!=='ca')return s;for(var i=0;i<PAIRS.length;i++)s=s.split(PAIRS[i][0]).join(PAIRS[i][1]);return s}
-['home','portal','smx','seguretat','raidHome','raidAnswers','draw','drawW','drawX','showR','raidDraw','sox','correoHome','adHome','adDraw','segPasHome','spDraw','segPasAnswers','historial','historialDetail','ftpHome','ftpDraw','ftpDrawW','ftpDrawX','ftpShowR','ftpDrawF'].forEach(function(n){var f=window[n];window[n]=function(){RR=f;return f.apply(this,arguments)}});
+['home','portal','smx','seguretat','raidHome','raidAnswers','draw','drawW','drawX','showR','raidDraw','sox','correoHome','adHome','adDraw','segPasHome','spDraw','segPasAnswers','historial','historialDetail','ftpHome','ftpDraw','ftpDrawW','ftpDrawX','ftpShowR','ftpDrawF','prog','notasProg'].forEach(function(n){var f=window[n];window[n]=function(){RR=f;return f.apply(this,arguments)}});
 ['finish','finishW','finishX','endR','raidFinish','repasar','adFinish','spFinish','adApuntes','adGuide','ftpFinish','ftpFinishW','ftpFinishX','ftpEndR','ftpFinishF'].forEach(function(n){var f=window[n];window[n]=function(){RR=null;return f.apply(this,arguments)}});
 var lb=document.getElementById('lb'),dk=document.getElementById('dk');
 function uiBtn(){lb.textContent=LANG==='ca'?'ES':'CA';lb.title=LANG==='ca'?'Cambiar a castellano':'Canviar a català';dk.textContent=DK?'☀️':'🌙';dk.title=DK?'Modo claro':'Modo oscuro';document.documentElement.lang=LANG;document.querySelectorAll('[data-es]').forEach(function(e){e.textContent=TR(e.getAttribute('data-es'))})}
