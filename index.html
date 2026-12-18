@@ -616,7 +616,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
         <small>(se copian solos en todos los comandos)</small>
       </div>
       <div class="gb-actions">
-        <button class="btn primary sm" id="btnLoadEx">✨ Cargar ejemplo</button>
+        <button class="btn primary sm" id="btnLoadEx">✨ Cargar mis datos</button>
         <button class="btn warn sm" id="btnClearAll">🧹 Vaciar huecos</button>
         <button class="btn sm" id="btnToggleBar">▲ Ocultar</button>
       </div>
@@ -1527,7 +1527,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
     <div class="card">
       <h2>🖱️ Paso a paso · montar al arrancar (fstab)</h2>
       <ol class="steps">
-        <li>Instala <code>smbclient</code> y <code>cifs-utils</code>.</li>
+        <li>Comprueba si ya tienes <code>smbclient</code> y <code>cifs-utils</code> con <code>dpkg -l smbclient cifs-utils</code> (instalado = <code>ii</code>). Si falta alguno, instálalo.</li>
         <li>Crea el archivo de credenciales, por ejemplo <code>/etc/CRED-SMB</code>, con el usuario y la contraseña <b>del servidor</b> que comparte el recurso:<br><code>username=usuariSMB</code><br><code>password=contrasenyaSMB</code></li>
         <li>Crea la carpeta del punto de montaje: <code>sudo mkdir -p /punt/de/muntatge</code>.</li>
         <li>Añade esta línea a <code>/etc/fstab</code> (es la del PPT):<br><code>//servidor/recurs /punt/de/muntatge cifs _netdev,uid=usuari,gid=grup,credentials=/etc/CRED-SMB 0 6</code></li>
@@ -1827,14 +1827,14 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
   Object.keys(state).forEach(k => gEls[k].addEventListener('input', syncGlobals));
 
   document.getElementById('btnLoadEx').addEventListener('click', () => {
-    gEls.domain.value = 'addrm.local';
-    gEls.server.value = 'SRV-AD';
+    gEls.domain.value = 'biomedix.local';
+    gEls.server.value = 'SRV-DC01';
     gEls.ip.value = '192.168.1.10';
-    gEls.base.value = 'G:\\Shares';
+    gEls.base.value = 'D:\\Dades';
     gEls.admin.value = 'sysadmins';
     gEls.users.value = 'Usuarios del dominio';
     gEls.printer.value = 'Departament 1';
-    gEls.pip.value = '192.168.1.250';
+    gEls.pip.value = '192.168.1.60';
     syncGlobals();
   });
 
@@ -1958,6 +1958,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
       '5': ['En <code>regedit</code>, clic derecho en <code>RpcAuthnLevelPrivacyEnabled</code> → <b>Eliminar</b> → <b>Sí</b>.', '<code>services.msc</code> → <b>Cola de impresión</b> → <b>Reiniciar</b>.']
     },
     'cmds-ubuntu': {
+      'U0': 'Son paquetes de sistema: no salen en el Centro de aplicaciones. Se comprueba por terminal.',
       'U1': 'Los apuntes y la práctica lo hacen por terminal. Son paquetes de sistema, no aplicaciones, así que no cuentes con encontrarlos en el Centro de aplicaciones.',
       'U2': ['<b>Archivos</b> (Files) → <b>Otras ubicaciones</b> (Other Locations).', 'Abajo escribe <code>smb://IP_SERVIDOR</code> → <b>Conectar</b> (Connect) y pon usuario y contraseña.'],
       'U3': ['<b>Archivos</b> → <b>Otras ubicaciones</b>, o pulsa <b>Ctrl+L</b>.', 'Escribe <code>smb://IP_SERVIDOR/Recurso</code> → <b>Conectar</b>.', '<b>Usuario registrado</b> (Registered User) → usuario, dominio y contraseña → <b>Conectar</b>.'],
@@ -2270,7 +2271,7 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
   ]);
 
   createChecklist('chk-ubuntu', [
-    'Están instalados <code>cifs-utils</code> y <code>smbclient</code>.',
+    'Están instalados <code>cifs-utils</code> y <code>smbclient</code> (comprobado con <code>dpkg -l</code>: salen con <code>ii</code>).',
     '<code>smbclient -L</code> lista los recursos del servidor.',
     'La carpeta se abre desde <b>Archivos</b> con <code>smb://</code>.',
     'Las credenciales están en un archivo con permisos <b>600</b>.',
@@ -2842,6 +2843,14 @@ details p,details li{color:#cbd5e1;font-size:.88rem}
   // ===== COMANDOS UBUNTU =====
   const cu = document.getElementById('cmds-ubuntu');
   [
+    {
+      title: 'U0. Comprobar si los paquetes están instalados', where:'ubuntu', shell:'bash',
+      desc:'Antes de instalar, mira qué tienes ya. En la lista, cada paquete instalado empieza por <code>ii</code>; si no sale o pone <code>no packages found matching…</code>, falta y hay que hacer U1. Si se abre un visor con <code>~</code>, sal con <code>q</code>. <span class="src-badge" style="margin:0 0 0 6px">Extra · no sale en los apuntes</span>',
+      template:'dpkg -l smbclient cifs-utils libpam-mount\n# comprobar que los programas responden:\nsmbclient --version\nmount.cifs -V',
+      fields:[],
+      parts:[['dpkg -l','Lista los paquetes y su estado'],['ii','Instalado correctamente'],['--version / -V','Versión del programa: si sale, está instalado']],
+      warn:'No uses <code>systemctl status</code>: estos paquetes no son servicios. <code>systemctl status smbd</code> solo sirve si Ubuntu es el <b>servidor</b> Samba (paquete <code>samba</code>), y aquí es el cliente.'
+    },
     {
       title: 'U1. Instalar el soporte SMB', where:'ubuntu', shell:'bash',
       desc:'Instala las dos herramientas necesarias: una para listar y entrar, otra para montar.',
